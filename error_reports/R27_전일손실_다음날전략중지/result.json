@@ -1,0 +1,214 @@
+{
+  "threshold_krw": 100000,
+  "contract_multiplier": 10000,
+  "tick_size": 1,
+  "fee_per_contract": 0,
+  "new_run_tick_prices": [
+    99,
+    99,
+    99
+  ],
+  "cases": {
+    "prior_day_over_limit": {
+      "closed_run_day": "2026-11-17",
+      "check_day": "2026-11-18",
+      "closed_run_state": "ended",
+      "closed_run_fills": [
+        {
+          "time_kst": "2026-11-17T10:02:00.301+09:00",
+          "price": 101.0,
+          "quantity": 1,
+          "side": "buy"
+        },
+        {
+          "time_kst": "2026-11-17T10:02:00.612+09:00",
+          "price": 89.0,
+          "quantity": 1,
+          "side": "sell"
+        }
+      ],
+      "closed_run_pl_krw": -120000.0,
+      "all_open_positions": 0,
+      "check_day_realized_net_krw": 0,
+      "new_runs": [
+        {
+          "id": "new-A",
+          "before": "armed",
+          "after": "paused",
+          "day_pl_krw": 0.0,
+          "fills": 0,
+          "limit_events": [
+            {
+              "time": 1794964021000,
+              "runId": "new-A",
+              "kind": "state",
+              "text": "계좌 손실 한도에 닿아 이 시장의 전략을 모두 중지했습니다",
+              "reason": "account-loss"
+            }
+          ]
+        },
+        {
+          "id": "new-B",
+          "before": "armed",
+          "after": "paused",
+          "day_pl_krw": 0.0,
+          "fills": 0,
+          "limit_events": [
+            {
+              "time": 1794964021000,
+              "runId": "new-B",
+              "kind": "state",
+              "text": "계좌 손실 한도에 닿아 이 시장의 전략을 모두 중지했습니다",
+              "reason": "account-loss"
+            }
+          ]
+        }
+      ]
+    },
+    "same_day_over_limit": {
+      "closed_run_day": "2026-11-18",
+      "check_day": "2026-11-18",
+      "closed_run_state": "ended",
+      "closed_run_fills": [
+        {
+          "time_kst": "2026-11-18T10:02:00.301+09:00",
+          "price": 101.0,
+          "quantity": 1,
+          "side": "buy"
+        },
+        {
+          "time_kst": "2026-11-18T10:02:00.612+09:00",
+          "price": 89.0,
+          "quantity": 1,
+          "side": "sell"
+        }
+      ],
+      "closed_run_pl_krw": -120000.0,
+      "all_open_positions": 0,
+      "check_day_realized_net_krw": -120000.0,
+      "new_runs": [
+        {
+          "id": "new-A",
+          "before": "armed",
+          "after": "paused",
+          "day_pl_krw": 0.0,
+          "fills": 0,
+          "limit_events": [
+            {
+              "time": 1794964021000,
+              "runId": "new-A",
+              "kind": "state",
+              "text": "계좌 손실 한도에 닿아 이 시장의 전략을 모두 중지했습니다",
+              "reason": "account-loss"
+            }
+          ]
+        },
+        {
+          "id": "new-B",
+          "before": "armed",
+          "after": "paused",
+          "day_pl_krw": 0.0,
+          "fills": 0,
+          "limit_events": [
+            {
+              "time": 1794964021000,
+              "runId": "new-B",
+              "kind": "state",
+              "text": "계좌 손실 한도에 닿아 이 시장의 전략을 모두 중지했습니다",
+              "reason": "account-loss"
+            }
+          ]
+        }
+      ]
+    },
+    "prior_day_below_limit": {
+      "closed_run_day": "2026-11-17",
+      "check_day": "2026-11-18",
+      "closed_run_state": "ended",
+      "closed_run_fills": [
+        {
+          "time_kst": "2026-11-17T10:02:00.301+09:00",
+          "price": 101.0,
+          "quantity": 1,
+          "side": "buy"
+        },
+        {
+          "time_kst": "2026-11-17T10:02:00.612+09:00",
+          "price": 96.0,
+          "quantity": 1,
+          "side": "sell"
+        }
+      ],
+      "closed_run_pl_krw": -50000.0,
+      "all_open_positions": 0,
+      "check_day_realized_net_krw": 0,
+      "new_runs": [
+        {
+          "id": "new-A",
+          "before": "armed",
+          "after": "armed",
+          "day_pl_krw": 0.0,
+          "fills": 0,
+          "limit_events": []
+        },
+        {
+          "id": "new-B",
+          "before": "armed",
+          "after": "armed",
+          "day_pl_krw": 0.0,
+          "fills": 0,
+          "limit_events": []
+        }
+      ]
+    },
+    "same_day_below_limit": {
+      "closed_run_day": "2026-11-18",
+      "check_day": "2026-11-18",
+      "closed_run_state": "ended",
+      "closed_run_fills": [
+        {
+          "time_kst": "2026-11-18T10:02:00.301+09:00",
+          "price": 101.0,
+          "quantity": 1,
+          "side": "buy"
+        },
+        {
+          "time_kst": "2026-11-18T10:02:00.612+09:00",
+          "price": 96.0,
+          "quantity": 1,
+          "side": "sell"
+        }
+      ],
+      "closed_run_pl_krw": -50000.0,
+      "all_open_positions": 0,
+      "check_day_realized_net_krw": -50000.0,
+      "new_runs": [
+        {
+          "id": "new-A",
+          "before": "armed",
+          "after": "armed",
+          "day_pl_krw": 0.0,
+          "fills": 0,
+          "limit_events": []
+        },
+        {
+          "id": "new-B",
+          "before": "armed",
+          "after": "armed",
+          "day_pl_krw": 0.0,
+          "fills": 0,
+          "limit_events": []
+        }
+      ]
+    }
+  },
+  "bug_reproduced": true,
+  "report_id": "R27",
+  "commit": "c43f73934dd5dec7eaa3cb65ed1f85fd0ab68061",
+  "source": "pinned-github-archive",
+  "checked_backend_files": 99,
+  "external_connection_attempts": 0,
+  "ran_at_kst": "2026-12-06T23:49:22+09:00",
+  "python": "3.12.10",
+  "system": "Windows"
+}
