@@ -1,5 +1,5 @@
 {
-  "case": "R27",
+  "case": "R29",
   "title": "NH FUTURES API: 취소 접수번호가 비어도 취소 성공으로 표시하고 재시도를 막습니다",
   "source_integrity": {
     "checked": 1,
