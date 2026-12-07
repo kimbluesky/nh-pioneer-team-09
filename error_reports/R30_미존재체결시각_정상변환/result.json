@@ -1,0 +1,115 @@
+{
+  "case": "R30",
+  "title": "NH FUTURES API: 존재하지 않는 체결 시각도 정상 시간으로 변환해 화면에 표시됩니다",
+  "source_integrity": {
+    "checked": 2,
+    "passed": 2
+  },
+  "checks_passed": 7,
+  "checks_total": 7,
+  "checks": [
+    {
+      "name": "정상 23:59:59 변환",
+      "passed": true,
+      "observed": {
+        "name": "정상 시간",
+        "input": "235959",
+        "parsed": "23:59:59"
+      },
+      "expected": null
+    },
+    {
+      "name": "9자리 정상 값 앞 6자리 추출",
+      "passed": true,
+      "observed": {
+        "name": "9자리 밀리초 포함",
+        "input": "123456789",
+        "parsed": "12:34:56"
+      },
+      "expected": null
+    },
+    {
+      "name": "전부 0 값은 시각 없음",
+      "passed": true,
+      "observed": {
+        "name": "0 6자리",
+        "input": "000000",
+        "parsed": null
+      },
+      "expected": null
+    },
+    {
+      "name": "존재하지 않는 25시 을 정상 시각 글자로 출력",
+      "passed": true,
+      "observed": {
+        "name": "존재하지 않는 25시",
+        "input": "250000",
+        "parsed": "25:00:00"
+      },
+      "expected": null
+    },
+    {
+      "name": "분 60 을 정상 시각 글자로 출력",
+      "passed": true,
+      "observed": {
+        "name": "분 60",
+        "input": "126000",
+        "parsed": "12:60:00"
+      },
+      "expected": null
+    },
+    {
+      "name": "초 75 을 정상 시각 글자로 출력",
+      "passed": true,
+      "observed": {
+        "name": "초 75",
+        "input": "125975",
+        "parsed": "12:59:75"
+      },
+      "expected": null
+    },
+    {
+      "name": "차트 시간 파서는 25:60:00을 거절",
+      "passed": true,
+      "observed": null,
+      "expected": null
+    }
+  ],
+  "observed": {
+    "clock_cases": [
+      {
+        "name": "정상 시간",
+        "input": "235959",
+        "parsed": "23:59:59"
+      },
+      {
+        "name": "9자리 밀리초 포함",
+        "input": "123456789",
+        "parsed": "12:34:56"
+      },
+      {
+        "name": "존재하지 않는 25시",
+        "input": "250000",
+        "parsed": "25:00:00"
+      },
+      {
+        "name": "분 60",
+        "input": "126000",
+        "parsed": "12:60:00"
+      },
+      {
+        "name": "초 75",
+        "input": "125975",
+        "parsed": "12:59:75"
+      },
+      {
+        "name": "0 6자리",
+        "input": "000000",
+        "parsed": null
+      }
+    ],
+    "strict_timestamp": null
+  },
+  "bug_reproduced": true,
+  "verification": "offline-original-source-with-synthetic-input-no-NH-network"
+}
