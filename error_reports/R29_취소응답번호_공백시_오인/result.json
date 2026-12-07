@@ -1,0 +1,71 @@
+{
+  "case": "R27",
+  "title": "NH FUTURES API: 취소 접수번호가 비어도 취소 성공으로 표시하고 재시도를 막습니다",
+  "source_integrity": {
+    "checked": 1,
+    "passed": 1
+  },
+  "checks_passed": 3,
+  "checks_total": 3,
+  "checks": [
+    {
+      "name": "정상 접수번호: 취소요청을 대기 상태로 표시",
+      "passed": true,
+      "observed": {
+        "acknowledged_id": "100",
+        "first_cancel_result": true,
+        "second_cancel_result": false,
+        "cancel_sent": true,
+        "pending": 1,
+        "sender_calls": 1
+      },
+      "expected": null
+    },
+    {
+      "name": "접수번호 공백도 취소 전송 성공으로 표시",
+      "passed": true,
+      "observed": {
+        "acknowledged_id": "",
+        "first_cancel_result": true,
+        "second_cancel_result": false,
+        "cancel_sent": true,
+        "pending": 1,
+        "sender_calls": 1
+      },
+      "expected": null
+    },
+    {
+      "name": "접수번호 공백 이후 재취소 시도가 차단됨",
+      "passed": true,
+      "observed": {
+        "acknowledged_id": "",
+        "first_cancel_result": true,
+        "second_cancel_result": false,
+        "cancel_sent": true,
+        "pending": 1,
+        "sender_calls": 1
+      },
+      "expected": null
+    }
+  ],
+  "observed": {
+    "normal": {
+      "acknowledged_id": "100",
+      "first_cancel_result": true,
+      "second_cancel_result": false,
+      "cancel_sent": true,
+      "pending": 1,
+      "sender_calls": 1
+    },
+    "empty_cancel_ack": {
+      "acknowledged_id": "",
+      "first_cancel_result": true,
+      "second_cancel_result": false,
+      "cancel_sent": true,
+      "pending": 1,
+      "sender_calls": 1
+    }
+  },
+  "bug_reproduced": true,
+  "verification": "offline-original-source-with-synthetic-input-no-NH-network"
+}
