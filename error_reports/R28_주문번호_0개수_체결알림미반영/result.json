@@ -1,0 +1,66 @@
+{
+  "case": "R28",
+  "title": "NH FUTURES API: 주문번호 앞의 0 개수가 다르면 실제 체결 알림을 반영하지 못합니다",
+  "source_integrity": {
+    "checked": 2,
+    "passed": 2
+  },
+  "checks_passed": 3,
+  "checks_total": 3,
+  "checks": [
+    {
+      "name": "동일 문자열 주문번호: 체결 정상 기록",
+      "passed": true,
+      "observed": {
+        "original_order_no": "81",
+        "notification_id": "81",
+        "position_fill_count": 1,
+        "order_filled": 1,
+        "status": "filled"
+      },
+      "expected": null
+    },
+    {
+      "name": "0 채움 알림 번호: 체결 1계약 누락",
+      "passed": true,
+      "observed": {
+        "original_order_no": "81",
+        "notification_id": "0000000081",
+        "position_fill_count": 0,
+        "order_filled": 0,
+        "status": "waiting"
+      },
+      "expected": null
+    },
+    {
+      "name": "0 채움 알림 이후 원주문은 여전히 미체결 표시",
+      "passed": true,
+      "observed": {
+        "original_order_no": "81",
+        "notification_id": "0000000081",
+        "position_fill_count": 0,
+        "order_filled": 0,
+        "status": "waiting"
+      },
+      "expected": null
+    }
+  ],
+  "observed": {
+    "normal": {
+      "original_order_no": "81",
+      "notification_id": "81",
+      "position_fill_count": 1,
+      "order_filled": 1,
+      "status": "filled"
+    },
+    "padded_notification": {
+      "original_order_no": "81",
+      "notification_id": "0000000081",
+      "position_fill_count": 0,
+      "order_filled": 0,
+      "status": "waiting"
+    }
+  },
+  "bug_reproduced": true,
+  "verification": "offline-original-source-with-synthetic-input-no-NH-network"
+}
