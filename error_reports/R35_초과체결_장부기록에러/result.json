@@ -1,0 +1,71 @@
+{
+  "case": "R35",
+  "title": "NH FUTURES API: 누적 체결 수량이 주문 수량보다 커도 초과 체결이 그대로 장부에 기록됩니다",
+  "source_integrity": {
+    "checked": 1,
+    "passed": 1
+  },
+  "checks_passed": 3,
+  "checks_total": 3,
+  "checks": [
+    {
+      "name": "정상 누적 체결 2: 주문 2까지 기록",
+      "passed": true,
+      "observed": {
+        "ordered": 2,
+        "notified_cumulative": 2,
+        "recorded_filled": 2,
+        "emitted_quantity": 2,
+        "remaining": 0,
+        "status": "filled"
+      },
+      "expected": null
+    },
+    {
+      "name": "과대 누적 체결 3: 주문 2를 초과 기록",
+      "passed": true,
+      "observed": {
+        "ordered": 2,
+        "notified_cumulative": 3,
+        "recorded_filled": 3,
+        "emitted_quantity": 3,
+        "remaining": 0,
+        "status": "filled"
+      },
+      "expected": null
+    },
+    {
+      "name": "과대 체결인데 잔량 0으로 종료되어 이상 감지 불가",
+      "passed": true,
+      "observed": {
+        "ordered": 2,
+        "notified_cumulative": 3,
+        "recorded_filled": 3,
+        "emitted_quantity": 3,
+        "remaining": 0,
+        "status": "filled"
+      },
+      "expected": null
+    }
+  ],
+  "observed": {
+    "normal": {
+      "ordered": 2,
+      "notified_cumulative": 2,
+      "recorded_filled": 2,
+      "emitted_quantity": 2,
+      "remaining": 0,
+      "status": "filled"
+    },
+    "excessive_cumulative_event": {
+      "ordered": 2,
+      "notified_cumulative": 3,
+      "recorded_filled": 3,
+      "emitted_quantity": 3,
+      "remaining": 0,
+      "status": "filled"
+    }
+  },
+  "bug_reproduced": true,
+  "verification": "offline-original-source-with-synthetic-input-no-NH-network"
+}
