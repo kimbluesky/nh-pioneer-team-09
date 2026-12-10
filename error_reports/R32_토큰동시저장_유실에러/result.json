@@ -1,5 +1,5 @@
 {
-  "case": "R31",
+  "case": "R32",
   "title": "NH FUTURES API: 국내·해외 인증 토큰을 동시에 저장하면 한쪽 토큰이 유실됩니다",
   "source_integrity": {
     "checked": 2,
@@ -27,7 +27,7 @@
       "name": "동시 저장: 2개 중 한 토큰이 유실",
       "passed": true,
       "observed": [
-        "paper:domestic"
+        "paper:overseas"
       ],
       "expected": null
     }
@@ -38,7 +38,7 @@
       "paper:overseas"
     ],
     "concurrent_market_keys": [
-      "paper:domestic"
+      "paper:overseas"
     ],
     "errors": [],
     "test_note": "실제 인증값 없이 두 스레드가 동일한 파일 상태를 읽도록 배리어로 재현"
