@@ -1,0 +1,58 @@
+{
+  "case": "R31",
+  "title": "NH FUTURES API: 비정상 숫자 NaN·Infinity가 시세·호가 값으로 통과합니다",
+  "source_integrity": {
+    "checked": 1,
+    "passed": 1
+  },
+  "checks_passed": 6,
+  "checks_total": 6,
+  "checks": [
+    {
+      "name": "정상 숫자 123.45",
+      "passed": true,
+      "observed": 123.45,
+      "expected": null
+    },
+    {
+      "name": "일반 문자 입력 거절",
+      "passed": true,
+      "observed": null,
+      "expected": null
+    },
+    {
+      "name": "NaN 문자열이 숫자 필터를 통과",
+      "passed": true,
+      "observed": "nan",
+      "expected": null
+    },
+    {
+      "name": "Infinity 문자열이 숫자 필터를 통과",
+      "passed": true,
+      "observed": "inf",
+      "expected": null
+    },
+    {
+      "name": "NaN 매도호가가 ladder에 잔류",
+      "passed": true,
+      "observed": "[{'price': nan, 'quantity': 1}, {'price': 100.0, 'quantity': 2}]",
+      "expected": null
+    },
+    {
+      "name": "정상 JSON 직렬화가 비정상 숫자로 실패",
+      "passed": true,
+      "observed": "Out of range float values are not JSON compliant: nan",
+      "expected": null
+    }
+  ],
+  "observed": {
+    "valid": 123.45,
+    "invalid_text": null,
+    "nan": "nan",
+    "infinity": "inf",
+    "levels_repr": "[{'price': nan, 'quantity': 1}, {'price': 100.0, 'quantity': 2}]",
+    "strict_json_error": "Out of range float values are not JSON compliant: nan"
+  },
+  "bug_reproduced": true,
+  "verification": "offline-original-source-with-synthetic-input-no-NH-network"
+}
