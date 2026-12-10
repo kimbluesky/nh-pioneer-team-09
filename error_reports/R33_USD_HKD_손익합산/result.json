@@ -1,0 +1,47 @@
+{
+  "case": "R33",
+  "title": "NH FUTURES API: 전략 목록 수익 계산에서 USD와 HKD 손익이 그대로 합산됩니다",
+  "source_integrity": {
+    "checked": 1,
+    "passed": 1
+  },
+  "checks_passed": 4,
+  "checks_total": 4,
+  "checks": [
+    {
+      "name": "USD 단독 목록 성과는 100",
+      "passed": true,
+      "observed": 100.0,
+      "expected": null
+    },
+    {
+      "name": "통화 혼합 목록 성과는 1100으로 합산",
+      "passed": true,
+      "observed": 1100.0,
+      "expected": null
+    },
+    {
+      "name": "기존 통화 필터 dataset은 USD만 추출",
+      "passed": true,
+      "observed": [
+        100.0
+      ],
+      "expected": null
+    },
+    {
+      "name": "혼합 목록 합계가 USD 개별 성과보다 1000 커짐",
+      "passed": true,
+      "observed": 1000.0,
+      "expected": null
+    }
+  ],
+  "observed": {
+    "usd_only_pl": 100.0,
+    "usd_hkd_mixed_pl": 1100.0,
+    "usd_filtered_dataset_nets": [
+      100.0
+    ]
+  },
+  "bug_reproduced": true,
+  "verification": "offline-original-source-with-synthetic-input-no-NH-network"
+}
