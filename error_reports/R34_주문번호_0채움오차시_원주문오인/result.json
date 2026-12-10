@@ -1,0 +1,67 @@
+{
+  "case": "R34",
+  "title": "NH FUTURES API: 원주문과 자기 주문번호의 0 채움이 다르면 신규 주문에 가짜 원주문이 붙습니다",
+  "source_integrity": {
+    "checked": 2,
+    "passed": 2
+  },
+  "checks_passed": 3,
+  "checks_total": 3,
+  "checks": [
+    {
+      "name": "번호 동일: 원주문 없는 신규 주문으로 인식",
+      "passed": true,
+      "observed": {
+        "own": "81",
+        "org_ord_no": "81",
+        "originalOrderNo": null,
+        "is_new_without_original": true
+      },
+      "expected": null
+    },
+    {
+      "name": "둘 다 0 채움: 원주문 없는 신규 주문으로 인식",
+      "passed": true,
+      "observed": {
+        "own": "0000000081",
+        "org_ord_no": "0000000081",
+        "originalOrderNo": null,
+        "is_new_without_original": true
+      },
+      "expected": null
+    },
+    {
+      "name": "한쪽만 0 채움: 가짜 원주문번호가 붙음",
+      "passed": true,
+      "observed": {
+        "own": "81",
+        "org_ord_no": "0000000081",
+        "originalOrderNo": "0000000081",
+        "is_new_without_original": false
+      },
+      "expected": null
+    }
+  ],
+  "observed": {
+    "normal": {
+      "own": "81",
+      "org_ord_no": "81",
+      "originalOrderNo": null,
+      "is_new_without_original": true
+    },
+    "padded_both": {
+      "own": "0000000081",
+      "org_ord_no": "0000000081",
+      "originalOrderNo": null,
+      "is_new_without_original": true
+    },
+    "different_zero_padding": {
+      "own": "81",
+      "org_ord_no": "0000000081",
+      "originalOrderNo": "0000000081",
+      "is_new_without_original": false
+    }
+  },
+  "bug_reproduced": true,
+  "verification": "offline-original-source-with-synthetic-input-no-NH-network"
+}
