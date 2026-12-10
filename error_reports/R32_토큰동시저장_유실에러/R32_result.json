@@ -1,0 +1,48 @@
+{
+  "case": "R32",
+  "title": "NH FUTURES API: 국내·해외 인증 토큰을 동시에 저장하면 한쪽 토큰이 유실됩니다",
+  "source_integrity": {
+    "checked": 2,
+    "passed": 2
+  },
+  "checks_passed": 3,
+  "checks_total": 3,
+  "checks": [
+    {
+      "name": "순차 저장: 국내·해외 토큰 2개 유지",
+      "passed": true,
+      "observed": [
+        "paper:domestic",
+        "paper:overseas"
+      ],
+      "expected": null
+    },
+    {
+      "name": "동시 저장: 두 put 작업 예외 없이 종료",
+      "passed": true,
+      "observed": [],
+      "expected": null
+    },
+    {
+      "name": "동시 저장: 2개 중 한 토큰이 유실",
+      "passed": true,
+      "observed": [
+        "paper:overseas"
+      ],
+      "expected": null
+    }
+  ],
+  "observed": {
+    "sequential_market_keys": [
+      "paper:domestic",
+      "paper:overseas"
+    ],
+    "concurrent_market_keys": [
+      "paper:overseas"
+    ],
+    "errors": [],
+    "test_note": "실제 인증값 없이 두 스레드가 동일한 파일 상태를 읽도록 배리어로 재현"
+  },
+  "bug_reproduced": true,
+  "verification": "offline-original-source-with-synthetic-input-no-NH-network"
+}
