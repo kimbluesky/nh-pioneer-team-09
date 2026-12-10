@@ -1,0 +1,3 @@
+﻿alternative,mnq_delta,mes_delta,mnq_after,mes_after,cost_usd,terminal_pnl_usd,worst_path_pnl_usd,mnq_net_usd,mes_net_usd,end_equity_usd,estimated_margin_usd,estimated_free_funds_usd
+hold,0,0,0,1,0,-56.75,-90.25,0,-56.75,24943.25,1800,23143.25
+reduce_existing / cash,0,-1,0,0,3.75,-3.75,-3.75,0,-3.75,24996.25,0,24996.25

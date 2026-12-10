@@ -1,0 +1,14 @@
+//@version=6
+strategy("BE RICH · 변동폭 예산 EMA", overlay=true, pyramiding=0)
+budgetUsd = input.float(150, "신호당 변동 예산 (USD)", minval=1)
+maxLots = input.int(8, "신호당 최대 계약", minval=1, maxval=20)
+fast = ta.ema(close, 8)
+slow = ta.ema(close, 21)
+rangeUsd = 2 * ta.atr(14) * syminfo.pointvalue
+entrySize = math.min(maxLots, math.floor(budgetUsd / rangeUsd))
+upCross = ta.crossover(fast, slow)
+downCross = ta.crossunder(fast, slow)
+if upCross and entrySize >= 1
+    strategy.entry("Long", strategy.long, qty=entrySize)
+if downCross
+    strategy.close("Long")

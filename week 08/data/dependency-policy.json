@@ -1,0 +1,15 @@
+{
+  "version": "account-risk-2",
+  "weight_basis": "모든 항목을 해당 계좌의 기준액 1달러당 부담으로 환산한다. 기준액에 도달한 항목은 종류에 관계없이 같은 점수다. 위험의 상대적 중요도를 추정한 계수는 사용하지 않는다.",
+  "weights": {
+    "stress": 1, "budget": 1, "margin": 1, "concentration": 1,
+    "correlation": 1, "liquidity": 1, "common": 1
+  },
+  "levels": [
+    {"min_ratio": 0, "label": "낮음"},
+    {"min_ratio": 0.5, "label": "보통"},
+    {"min_ratio": 1, "label": "높음"}
+  ],
+  "level_basis": "설정 기준액의 절반을 조기 점검선으로, 기준액 전부를 위험선으로 사용한다. PineGuard의 운영 기준이며 손실 확률을 나타내지 않는다.",
+  "quote_max_age_seconds": 8
+}

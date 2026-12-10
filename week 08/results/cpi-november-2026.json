@@ -1,0 +1,93 @@
+{
+  "reference_month": "2026-11",
+  "release_utc": "2026-12-10T13:30:00+00:00",
+  "bls_release": "USDL-26-1764",
+  "bls_url": "https://www.bls.gov/news.release/archives/cpi_12102026.htm",
+  "bls_table_1": {
+    "All items": {
+      "prior_year_nsa": "324.122",
+      "current_nsa": "336.040",
+      "yoy_nsa_pct": "3.7",
+      "mom_sa_pct": "-0.1"
+    },
+    "All items less food and energy": {
+      "prior_year_nsa": "330.425",
+      "current_nsa": "339.968",
+      "yoy_nsa_pct": "2.9",
+      "mom_sa_pct": "0.2"
+    }
+  },
+  "seasonally_adjusted_indices": {
+    "All items": {
+      "series": "CUSR0000SA0",
+      "october": "337.476",
+      "november": "337.196",
+      "source_url": "https://api.bls.gov/publicAPI/v2/timeseries/data/CUSR0000SA0?startyear=2026&endyear=2026"
+    },
+    "All items less food and energy": {
+      "series": "CUSR0000SA0L1E",
+      "october": "339.900",
+      "november": "340.732",
+      "source_url": "https://api.bls.gov/publicAPI/v2/timeseries/data/CUSR0000SA0L1E?startyear=2026&endyear=2026"
+    }
+  },
+  "collector": {
+    "schedule": {
+      "title": "Consumer Price Index",
+      "url": "https://www.bls.gov/schedule/2026/12_sched_list.htm",
+      "collected_utc": "2026-12-09T22:00:04+00:00",
+      "kind": "scheduled"
+    },
+    "publication": {
+      "title": "CPI for all items decreases 0.1% in November; gasoline falls",
+      "url": "https://www.bls.gov/news.release/archives/cpi_12102026.htm",
+      "collected_utc": "2026-12-10T13:36:49+00:00",
+      "kind": "published"
+    }
+  },
+  "outlook": {
+    "basis": "운용자가 발표 전 화면에서 확인했다고 설명한 전망. 당시 출력 원본 및 산출 시각 미보존.",
+    "original_generated_at": null,
+    "headline_yoy_pct": 3.7,
+    "headline_mom_pct": -0.1,
+    "core_reported_as_matching_actual": true,
+    "core_independent_forecast_values": null,
+    "mnq_move_pct_approx": -1,
+    "mes_move_pct_approx": -1,
+    "forecast_price_baseline": null,
+    "forecast_horizon": null,
+    "eligible_for_model_accuracy": false
+  },
+  "futures": {
+    "source": "Yahoo Finance · CME 12월 마이크로 선물 지연 시세",
+    "price_unit": "index points",
+    "provider_clock_utc": {
+      "MNQ": "2026-12-10T14:07:51+00:00",
+      "MES": "2026-12-10T14:07:47+00:00"
+    },
+    "retrieved_utc": "2026-12-10T14:17:51+00:00",
+    "pre_release_bar_end_utc": "2026-12-10T13:30:00+00:00",
+    "last_bar_end_utc": "2026-12-10T14:07:00+00:00",
+    "last_bar_end_kst": "2026-12-10T23:07+09:00",
+    "contracts": {
+      "MNQ": {
+        "contract": "MNQZ26",
+        "source_url": "https://finance.yahoo.com/quote/MNQZ26.CME/",
+        "previous_close": 26884.25,
+        "pre_release": 26810.0,
+        "last": 26564.0,
+        "release_pct": "-0.92",
+        "daily_pct": "-1.19"
+      },
+      "MES": {
+        "contract": "MESZ26",
+        "source_url": "https://finance.yahoo.com/quote/MESZ26.CME/",
+        "previous_close": 7264.25,
+        "pre_release": 7236.25,
+        "last": 7191.25,
+        "release_pct": "-0.62",
+        "daily_pct": "-1.00"
+      }
+    }
+  }
+}

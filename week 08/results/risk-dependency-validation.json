@@ -1,0 +1,154 @@
+{
+  "first": "2026-09-15",
+  "last": "2026-11-24",
+  "days": 51,
+  "windows": 357,
+  "horizon_minutes": 15,
+  "portfolios_tested": 714,
+  "windows_with_prior_forecast": 147,
+  "independent_max_error": {
+    "rho": 0.0,
+    "beta": 6.661338147750939e-16,
+    "rv": 0.0,
+    "pnl_usd": 0.0
+  },
+  "portfolios": {
+    "long": {
+      "contracts": {
+        "MNQ": 2,
+        "MES": 1
+      },
+      "n": 357,
+      "spearman": 0.3242,
+      "low_quartile_mean_adverse_usd": 185.74,
+      "high_quartile_mean_adverse_usd": 466.88
+    },
+    "spread": {
+      "contracts": {
+        "MNQ": 2,
+        "MES": -1
+      },
+      "n": 357,
+      "spearman": 0.3087,
+      "low_quartile_mean_adverse_usd": 133.79,
+      "high_quartile_mean_adverse_usd": 314.67
+    }
+  },
+  "account": "synthetic",
+  "prices": "NH archived minute bars",
+  "hypothesis": "volatility-down scenario fixed at decision close; next 15 one-minute closes used only for outcome",
+  "account_equity_usd": 25000,
+  "loss_limit_usd": 500,
+  "score_type": "observed lower bound; no archived order books",
+  "order_routes_called": 0,
+  "score_policy": "account-risk-2",
+  "example": {
+    "asof": 1795536060.0,
+    "day": "2026-11-24",
+    "account": "NH 보관 분봉 · 합성 입력 계좌",
+    "qty": {
+      "MNQ": 0,
+      "MES": 1
+    },
+    "marks": {
+      "MNQ": 26084.25,
+      "MES": 7170.25
+    },
+    "equity": 25000,
+    "budget": 500,
+    "scenario": "예상보다 높은 미국 물가",
+    "path_source": "NH 과거 동반 하락 가격 대용",
+    "sample_date": "2026-10-16",
+    "paired_sample_n": 21,
+    "moves": {
+      "MNQ": -0.0037719401183551327,
+      "MES": -0.001863393947182379
+    },
+    "rho": 0.9862717116348234,
+    "beta": 1.4159149259541974,
+    "es_sample_n": 40,
+    "alternatives": [
+      {
+        "order": "기존 보유 유지",
+        "qty": {
+          "MNQ": 0,
+          "MES": 1
+        },
+        "score": 21.1,
+        "known": 6,
+        "missing": [
+          "유동성·슬리피지"
+        ],
+        "delta": 0.0,
+        "common": 6,
+        "loss_usd": 66.81,
+        "worst_usd": 2330.33,
+        "es95_usd": 105.87,
+        "margin_usd": 1725.0,
+        "extra_cost_usd": 0.0,
+        "contributions": {
+          "stress": 0.0,
+          "budget": 0.0,
+          "margin": 0.0,
+          "concentration": 0.0,
+          "correlation": 0.0,
+          "common": 0.0
+        }
+      },
+      {
+        "order": "MNQ 매도 1계약",
+        "qty": {
+          "MNQ": -1,
+          "MES": 1
+        },
+        "score": 35.8,
+        "known": 6,
+        "missing": [
+          "유동성·슬리피지"
+        ],
+        "delta": 14.7,
+        "common": 6,
+        "loss_usd": 0.0,
+        "worst_usd": 2610.18,
+        "es95_usd": 184.54,
+        "margin_usd": 4255.0,
+        "extra_cost_usd": 2.25,
+        "contributions": {
+          "concentration": 14.4,
+          "budget": -3.4,
+          "margin": 3.2,
+          "common": 0.6,
+          "stress": -0.1,
+          "correlation": 0.0
+        }
+      },
+      {
+        "order": "MES 매도 1계약",
+        "qty": {
+          "MNQ": 0,
+          "MES": 0
+        },
+        "score": 0.7,
+        "known": 6,
+        "missing": [
+          "유동성·슬리피지"
+        ],
+        "delta": -20.4,
+        "common": 6,
+        "loss_usd": 3.75,
+        "worst_usd": 11.25,
+        "es95_usd": 3.75,
+        "margin_usd": 0.0,
+        "extra_cost_usd": 3.75,
+        "contributions": {
+          "concentration": -8.0,
+          "common": -8.0,
+          "budget": -2.7,
+          "margin": -1.6,
+          "stress": -0.1,
+          "correlation": 0.0
+        }
+      }
+    ]
+  }
+}

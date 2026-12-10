@@ -1,0 +1,54 @@
+{
+  "environment": "NH official paper",
+  "contract": "MESZ26",
+  "source": "manual approved validation ticket",
+  "orders_acknowledged": 1,
+  "orders_filled": 0,
+  "confirmed_positions": [
+    0
+  ],
+  "last_checked_utc": "2026-12-07T16:26:32.523621+00:00",
+  "events": [
+    {
+      "utc": "2026-12-07T16:09:44.771266+00:00",
+      "action": "prepared",
+      "delta": 1,
+      "position_before": 0
+    },
+    {
+      "utc": "2026-12-07T16:09:47.667193+00:00",
+      "action": "approval_response",
+      "delta": 1,
+      "status": "accepted",
+      "acknowledged": 1
+    },
+    {
+      "utc": "2026-12-07T16:09:48.955803+00:00",
+      "action": "reconcile",
+      "delta": 1,
+      "status": "accepted",
+      "filled": 0
+    },
+    {
+      "utc": "2026-12-07T16:13:44.517374+00:00",
+      "action": "reconcile",
+      "delta": 1,
+      "status": "accepted",
+      "filled": 0
+    },
+    {
+      "utc": "2026-12-07T16:26:32.523621+00:00",
+      "action": "cancel_rejected",
+      "reason_code": "-2",
+      "original_filled": 0,
+      "remaining": 1,
+      "position_after": 0
+    }
+  ],
+  "final_state": "entry_working_cancel_rejected",
+  "remaining": 1,
+  "closing_sell_sent": false,
+  "final_position": 0,
+  "cancellation_confirmed": false,
+  "cancel_rejected_code": "-2"
+}

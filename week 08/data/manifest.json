@@ -1,0 +1,716 @@
+[
+  {
+    "et_date": "2026-09-15",
+    "market": "MES",
+    "contract": "MESZ26",
+    "file": "2026-09-15-MES.csv.gz",
+    "sha256": "1df8d1e10f0450fb2ee6d4a2675a9757c39c86087a6514fb52f8461e713e57bc"
+  },
+  {
+    "et_date": "2026-09-15",
+    "market": "MNQ",
+    "contract": "MNQZ26",
+    "file": "2026-09-15-MNQ.csv.gz",
+    "sha256": "97cf49d688f528572b6082fa9bc915e075673b11ae508cae202deefc1c41e1fb"
+  },
+  {
+    "et_date": "2026-09-16",
+    "market": "MES",
+    "contract": "MESZ26",
+    "file": "2026-09-16-MES.csv.gz",
+    "sha256": "17ba662890d89568f90dc39048e48268767563f93d4fc92eaa754a29e4aa971e"
+  },
+  {
+    "et_date": "2026-09-16",
+    "market": "MNQ",
+    "contract": "MNQZ26",
+    "file": "2026-09-16-MNQ.csv.gz",
+    "sha256": "86a3b2493ba65118a4cf372673a6e6f1d906fb0b65dc702ebccae2164c82e88c"
+  },
+  {
+    "et_date": "2026-09-17",
+    "market": "MES",
+    "contract": "MESZ26",
+    "file": "2026-09-17-MES.csv.gz",
+    "sha256": "ce31506ee55dbd67f0996b6e42326e685711838a45bdfd86680b823d0c1de8cb"
+  },
+  {
+    "et_date": "2026-09-17",
+    "market": "MNQ",
+    "contract": "MNQZ26",
+    "file": "2026-09-17-MNQ.csv.gz",
+    "sha256": "835bdefee949412fba5ccad255861891d5ea05295babb2846832a44fb92e9222"
+  },
+  {
+    "et_date": "2026-09-18",
+    "market": "MES",
+    "contract": "MESZ26",
+    "file": "2026-09-18-MES.csv.gz",
+    "sha256": "de5039f98d903154f8f5db5e5c5751f58010f950a0fc241a532c80931043027f"
+  },
+  {
+    "et_date": "2026-09-18",
+    "market": "MNQ",
+    "contract": "MNQZ26",
+    "file": "2026-09-18-MNQ.csv.gz",
+    "sha256": "a0023856fd90506491b4a1db8cc75683cb16cebbe43747efb6cd9814d791e37d"
+  },
+  {
+    "et_date": "2026-09-21",
+    "market": "MES",
+    "contract": "MESZ26",
+    "file": "2026-09-21-MES.csv.gz",
+    "sha256": "6e6ea5f4d7e219c998408c251afbcdb268d60378312f484335722def552c7a2a"
+  },
+  {
+    "et_date": "2026-09-21",
+    "market": "MNQ",
+    "contract": "MNQZ26",
+    "file": "2026-09-21-MNQ.csv.gz",
+    "sha256": "ca1b8f351cb6da1fb23bb1ed564a3b697715bce7657caa8a2c4faa8377e9302e"
+  },
+  {
+    "et_date": "2026-09-22",
+    "market": "MES",
+    "contract": "MESZ26",
+    "file": "2026-09-22-MES.csv.gz",
+    "sha256": "ac91ef0324af35668c9b7ae3e6c6375e600385da299a58036a05c3b276d8f6d2"
+  },
+  {
+    "et_date": "2026-09-22",
+    "market": "MNQ",
+    "contract": "MNQZ26",
+    "file": "2026-09-22-MNQ.csv.gz",
+    "sha256": "632f557a5ae1cfef22cd0e664206978b56731e6034b1436b11dead4b4d6333c2"
+  },
+  {
+    "et_date": "2026-09-23",
+    "market": "MES",
+    "contract": "MESZ26",
+    "file": "2026-09-23-MES.csv.gz",
+    "sha256": "7818ca4bf704535ff5fbba8552742384d56573e99fe6ab0979b0bb9701803a8f"
+  },
+  {
+    "et_date": "2026-09-23",
+    "market": "MNQ",
+    "contract": "MNQZ26",
+    "file": "2026-09-23-MNQ.csv.gz",
+    "sha256": "7ec82a8edb54e2c51402d3ab6d549a763df8fc26b6f187c846ccd38fa61c6e8a"
+  },
+  {
+    "et_date": "2026-09-24",
+    "market": "MES",
+    "contract": "MESZ26",
+    "file": "2026-09-24-MES.csv.gz",
+    "sha256": "fb96f9d788794cf8ce267b953c2691ebbeeafd25452041b4b5c6d555d37e17a5"
+  },
+  {
+    "et_date": "2026-09-24",
+    "market": "MNQ",
+    "contract": "MNQZ26",
+    "file": "2026-09-24-MNQ.csv.gz",
+    "sha256": "3dd7dac1d9645cbd20a8893d886906bd61f9cdb0939288fb8b1cdf84d24ff05c"
+  },
+  {
+    "et_date": "2026-09-25",
+    "market": "MES",
+    "contract": "MESZ26",
+    "file": "2026-09-25-MES.csv.gz",
+    "sha256": "909393ed67ea5e0292d8da3845bc077f7aac9d7ee36e46055346db83a4a13901"
+  },
+  {
+    "et_date": "2026-09-25",
+    "market": "MNQ",
+    "contract": "MNQZ26",
+    "file": "2026-09-25-MNQ.csv.gz",
+    "sha256": "d03ad52d12d7a943f7b92a554880cf833843e3c43a49fa488ed8ededb453165a"
+  },
+  {
+    "et_date": "2026-09-28",
+    "market": "MES",
+    "contract": "MESZ26",
+    "file": "2026-09-28-MES.csv.gz",
+    "sha256": "e0c510522cb195e8926d8dc0801a06ec63b594123232c9fd29c924b1b5c1e4a3"
+  },
+  {
+    "et_date": "2026-09-28",
+    "market": "MNQ",
+    "contract": "MNQZ26",
+    "file": "2026-09-28-MNQ.csv.gz",
+    "sha256": "1fa552a15c8aa5832cf89f28823679b0259b814f6b4afdaaf3277b34f817651f"
+  },
+  {
+    "et_date": "2026-09-29",
+    "market": "MES",
+    "contract": "MESZ26",
+    "file": "2026-09-29-MES.csv.gz",
+    "sha256": "25558d308286ab667cb199dcacf424e0c162125a9d1d96bb9dd25466d1033997"
+  },
+  {
+    "et_date": "2026-09-29",
+    "market": "MNQ",
+    "contract": "MNQZ26",
+    "file": "2026-09-29-MNQ.csv.gz",
+    "sha256": "b978473625740dd0af58b0a7c32ace2c91dd27a91e7bdce30a0b4c50e25b344c"
+  },
+  {
+    "et_date": "2026-09-30",
+    "market": "MES",
+    "contract": "MESZ26",
+    "file": "2026-09-30-MES.csv.gz",
+    "sha256": "1e04dc03b4ec3463fbcee4eae45a89f60c7f43f88e6debd996b910bee07241c5"
+  },
+  {
+    "et_date": "2026-09-30",
+    "market": "MNQ",
+    "contract": "MNQZ26",
+    "file": "2026-09-30-MNQ.csv.gz",
+    "sha256": "deab45d82e6574aec7711fccf2bbecb9736be618420d31e79f929be74f8d473d"
+  },
+  {
+    "et_date": "2026-10-01",
+    "market": "MES",
+    "contract": "MESZ26",
+    "file": "2026-10-01-MES.csv.gz",
+    "sha256": "b4375fa1ae06a2c6e77822c803231632d6a0f02a54edf903326e8946b0de1709"
+  },
+  {
+    "et_date": "2026-10-01",
+    "market": "MNQ",
+    "contract": "MNQZ26",
+    "file": "2026-10-01-MNQ.csv.gz",
+    "sha256": "5dadf815e9a62e9a246bd11623f17925c9fab0f58bd18012a988f65678476838"
+  },
+  {
+    "et_date": "2026-10-02",
+    "market": "MES",
+    "contract": "MESZ26",
+    "file": "2026-10-02-MES.csv.gz",
+    "sha256": "d6794e6597fe4d3a1cc61cd7341c39afbee1a111d15f8a3818b11d22f39d70fd"
+  },
+  {
+    "et_date": "2026-10-02",
+    "market": "MNQ",
+    "contract": "MNQZ26",
+    "file": "2026-10-02-MNQ.csv.gz",
+    "sha256": "d7db0ae349f7c054d2c3e97f3732c51de88b6f5910ba83b30eb048b9bc7dc847"
+  },
+  {
+    "et_date": "2026-10-05",
+    "market": "MES",
+    "contract": "MESZ26",
+    "file": "2026-10-05-MES.csv.gz",
+    "sha256": "bf255043cb5d2c72970681abcb9c7ef26ffc758c57a62b3beee7682f674548d2"
+  },
+  {
+    "et_date": "2026-10-05",
+    "market": "MNQ",
+    "contract": "MNQZ26",
+    "file": "2026-10-05-MNQ.csv.gz",
+    "sha256": "030f4310660385bd7a65625408a24823b4b7ce89e8811f8b16fe49d75c8abb93"
+  },
+  {
+    "et_date": "2026-10-06",
+    "market": "MES",
+    "contract": "MESZ26",
+    "file": "2026-10-06-MES.csv.gz",
+    "sha256": "a48d2ee10f833925c752239b71f2a92083eb5c53716d9efc46197d4515632740"
+  },
+  {
+    "et_date": "2026-10-06",
+    "market": "MNQ",
+    "contract": "MNQZ26",
+    "file": "2026-10-06-MNQ.csv.gz",
+    "sha256": "e82f5a58eac5a03d4ff784953c711539c9dff8a6acec79c0df3f42d7b8f09c49"
+  },
+  {
+    "et_date": "2026-10-07",
+    "market": "MES",
+    "contract": "MESZ26",
+    "file": "2026-10-07-MES.csv.gz",
+    "sha256": "063bf8059ba8ed03295de9535bfb4388632bf2e813aafe6f5a8adb808f7d43d3"
+  },
+  {
+    "et_date": "2026-10-07",
+    "market": "MNQ",
+    "contract": "MNQZ26",
+    "file": "2026-10-07-MNQ.csv.gz",
+    "sha256": "a15ecf5eff6bbe4f86e3837da235a4e79ed7da77193fd30b0a6f1a6402a2b55c"
+  },
+  {
+    "et_date": "2026-10-08",
+    "market": "MES",
+    "contract": "MESZ26",
+    "file": "2026-10-08-MES.csv.gz",
+    "sha256": "e42d7a644622dedd7bf81048c83776b383e20a094347b29eace75dd5f5f94f93"
+  },
+  {
+    "et_date": "2026-10-08",
+    "market": "MNQ",
+    "contract": "MNQZ26",
+    "file": "2026-10-08-MNQ.csv.gz",
+    "sha256": "9cb0e44ebfccd4961ea030f59fc0de4c17f7ba9f153094dab40dea5cec534f70"
+  },
+  {
+    "et_date": "2026-10-09",
+    "market": "MES",
+    "contract": "MESZ26",
+    "file": "2026-10-09-MES.csv.gz",
+    "sha256": "68161e82aa1d4e8f394e64fb888a8f8dea18796556d5fa49c28cbce9a941c4f7"
+  },
+  {
+    "et_date": "2026-10-09",
+    "market": "MNQ",
+    "contract": "MNQZ26",
+    "file": "2026-10-09-MNQ.csv.gz",
+    "sha256": "4141069b3b747e59e10042699b3bd9d975f2ab50368aba20cf760f494e7ae0cd"
+  },
+  {
+    "et_date": "2026-10-12",
+    "market": "MES",
+    "contract": "MESZ26",
+    "file": "2026-10-12-MES.csv.gz",
+    "sha256": "761e854c95deea7b7ff122703d0fd38adf8f77bda38a69f932b7e82caea7b735"
+  },
+  {
+    "et_date": "2026-10-12",
+    "market": "MNQ",
+    "contract": "MNQZ26",
+    "file": "2026-10-12-MNQ.csv.gz",
+    "sha256": "b4f0a346846050f777fcc00f52dc23e170c2eed68433e58a8a776c787215c024"
+  },
+  {
+    "et_date": "2026-10-13",
+    "market": "MES",
+    "contract": "MESZ26",
+    "file": "2026-10-13-MES.csv.gz",
+    "sha256": "2bb625bf825aaabe162946fd4a05d48289b8eea37031fb633200769bf7df283c"
+  },
+  {
+    "et_date": "2026-10-13",
+    "market": "MNQ",
+    "contract": "MNQZ26",
+    "file": "2026-10-13-MNQ.csv.gz",
+    "sha256": "ce5c3ddbaa0fb90c9ab5c6ba31dbc001c552d0a7861a9d25573c1f0032c5ba8c"
+  },
+  {
+    "et_date": "2026-10-14",
+    "market": "MES",
+    "contract": "MESZ26",
+    "file": "2026-10-14-MES.csv.gz",
+    "sha256": "3637a3a579e4d77ede361f7e87f8b94f00c0c75fafc14c5fed9d753d2964d9eb"
+  },
+  {
+    "et_date": "2026-10-14",
+    "market": "MNQ",
+    "contract": "MNQZ26",
+    "file": "2026-10-14-MNQ.csv.gz",
+    "sha256": "2c252f45854f265e84b74cff1a9b1ae5fa9a58b0d786b6d5c7207b4ecdcff09f"
+  },
+  {
+    "et_date": "2026-10-15",
+    "market": "MES",
+    "contract": "MESZ26",
+    "file": "2026-10-15-MES.csv.gz",
+    "sha256": "a508bbc8eaf71f647219ea1606c10d1ce39bcf817e662760979a7e20630eaef3"
+  },
+  {
+    "et_date": "2026-10-15",
+    "market": "MNQ",
+    "contract": "MNQZ26",
+    "file": "2026-10-15-MNQ.csv.gz",
+    "sha256": "94d1d6985214635707de767d1f82dc844af302a5a0d9096407795f0c4976899b"
+  },
+  {
+    "et_date": "2026-10-16",
+    "market": "MES",
+    "contract": "MESZ26",
+    "file": "2026-10-16-MES.csv.gz",
+    "sha256": "0d30920b767b76ef472f735cd71eb4299fa55c8eefec0a47770e2d5199ba8372"
+  },
+  {
+    "et_date": "2026-10-16",
+    "market": "MNQ",
+    "contract": "MNQZ26",
+    "file": "2026-10-16-MNQ.csv.gz",
+    "sha256": "f01e11dea77ff61f844b02afdf472a3b13676aa0c04f73d6c013f66328c6fcbc"
+  },
+  {
+    "et_date": "2026-10-19",
+    "market": "MES",
+    "contract": "MESZ26",
+    "file": "2026-10-19-MES.csv.gz",
+    "sha256": "097597998cc58b11d0126a0730152d98736f3d86e38fe082842bd62cae0492f7"
+  },
+  {
+    "et_date": "2026-10-19",
+    "market": "MNQ",
+    "contract": "MNQZ26",
+    "file": "2026-10-19-MNQ.csv.gz",
+    "sha256": "b778726e837029817e829dd8feca2c72c3a2d9876b0036dc831f1b8006d8f07c"
+  },
+  {
+    "et_date": "2026-10-20",
+    "market": "MES",
+    "contract": "MESZ26",
+    "file": "2026-10-20-MES.csv.gz",
+    "sha256": "cce8fcbc06658e528fcf110ef4d554b60ae9dad52b682e7a4fedda0c5558a6be"
+  },
+  {
+    "et_date": "2026-10-20",
+    "market": "MNQ",
+    "contract": "MNQZ26",
+    "file": "2026-10-20-MNQ.csv.gz",
+    "sha256": "d7e934a901518d044b38708f019d0c89fc95ced819da00c0807dee39b291709b"
+  },
+  {
+    "et_date": "2026-10-21",
+    "market": "MES",
+    "contract": "MESZ26",
+    "file": "2026-10-21-MES.csv.gz",
+    "sha256": "248bc64ecf03365b3827b0d1d2423c62dd5a6e2afa0110f7a2b5d632900fbee6"
+  },
+  {
+    "et_date": "2026-10-21",
+    "market": "MNQ",
+    "contract": "MNQZ26",
+    "file": "2026-10-21-MNQ.csv.gz",
+    "sha256": "f019617a0f37cc6e5de5aa07b7f548df6624f6225e301e2ef4861afa33f88638"
+  },
+  {
+    "et_date": "2026-10-22",
+    "market": "MES",
+    "contract": "MESZ26",
+    "file": "2026-10-22-MES.csv.gz",
+    "sha256": "68a8814105248c87a989207a7318152513fdf7d358349f4061df4fdba7b3239b"
+  },
+  {
+    "et_date": "2026-10-22",
+    "market": "MNQ",
+    "contract": "MNQZ26",
+    "file": "2026-10-22-MNQ.csv.gz",
+    "sha256": "1c3ab4ea9750c6558d981b54c6f0257ccd1738be01c51d02e77f7ccfd61a0ab9"
+  },
+  {
+    "et_date": "2026-10-23",
+    "market": "MES",
+    "contract": "MESZ26",
+    "file": "2026-10-23-MES.csv.gz",
+    "sha256": "0347cb8bd1e784cd4e4c8e5eccabee012c2c3783e5ba2c279ce9e54cc3541df7"
+  },
+  {
+    "et_date": "2026-10-23",
+    "market": "MNQ",
+    "contract": "MNQZ26",
+    "file": "2026-10-23-MNQ.csv.gz",
+    "sha256": "9423ac94059015c0a373a43e69d4e2988369a95ed411f5f76c159299f46ce2e3"
+  },
+  {
+    "et_date": "2026-10-26",
+    "market": "MES",
+    "contract": "MESZ26",
+    "file": "2026-10-26-MES.csv.gz",
+    "sha256": "e9a4cbed50638109f5fb5c3945a1132e2b852805c313d268e4d39ecaecded32f"
+  },
+  {
+    "et_date": "2026-10-26",
+    "market": "MNQ",
+    "contract": "MNQZ26",
+    "file": "2026-10-26-MNQ.csv.gz",
+    "sha256": "0f0054c26c286b74b7cb9f734cc2442e9afad64bae2e1604dd32afb8e938bff1"
+  },
+  {
+    "et_date": "2026-10-27",
+    "market": "MES",
+    "contract": "MESZ26",
+    "file": "2026-10-27-MES.csv.gz",
+    "sha256": "621a31d7ccb7cce7997b6faeb9a3267fb854c75cf2ede6a017e2b9e24b00927e"
+  },
+  {
+    "et_date": "2026-10-27",
+    "market": "MNQ",
+    "contract": "MNQZ26",
+    "file": "2026-10-27-MNQ.csv.gz",
+    "sha256": "05a7c4d261757fa04e92607a931bf69b9b53f6b74c53afe040d85a965ec195cb"
+  },
+  {
+    "et_date": "2026-10-28",
+    "market": "MES",
+    "contract": "MESZ26",
+    "file": "2026-10-28-MES.csv.gz",
+    "sha256": "3690e9bf6b73f95aa54446362efea16d6c3af1c5f3b8870cb8e67bfff0e60296"
+  },
+  {
+    "et_date": "2026-10-28",
+    "market": "MNQ",
+    "contract": "MNQZ26",
+    "file": "2026-10-28-MNQ.csv.gz",
+    "sha256": "b36a01bea7188af7dcc92b237e63f54081555e84e6b7790090fb522f4a1f6468"
+  },
+  {
+    "et_date": "2026-10-29",
+    "market": "MES",
+    "contract": "MESZ26",
+    "file": "2026-10-29-MES.csv.gz",
+    "sha256": "40fa0332cd5e7bbb7a0ae9c4ed16c272d494ecb21570b0c603ff72ab02350d04"
+  },
+  {
+    "et_date": "2026-10-29",
+    "market": "MNQ",
+    "contract": "MNQZ26",
+    "file": "2026-10-29-MNQ.csv.gz",
+    "sha256": "79b53acc454e845b986d36be822d32b4ddd0de0ee4a9546aa240515ad64dfbe9"
+  },
+  {
+    "et_date": "2026-10-30",
+    "market": "MES",
+    "contract": "MESZ26",
+    "file": "2026-10-30-MES.csv.gz",
+    "sha256": "b912701f8a78d680bece4f380535addc4364c400886ea590ddd4154ebc554019"
+  },
+  {
+    "et_date": "2026-10-30",
+    "market": "MNQ",
+    "contract": "MNQZ26",
+    "file": "2026-10-30-MNQ.csv.gz",
+    "sha256": "5fc943035858ccdfc106e6bcc62a851a1a8dbeb35ec62942331c8296d4e963bc"
+  },
+  {
+    "et_date": "2026-11-02",
+    "market": "MES",
+    "contract": "MESZ26",
+    "file": "2026-11-02-MES.csv.gz",
+    "sha256": "41b1e0ecb6590509fa40ed0dd7e4a88e89d971624b6605fd55b31f055e6a40d5"
+  },
+  {
+    "et_date": "2026-11-02",
+    "market": "MNQ",
+    "contract": "MNQZ26",
+    "file": "2026-11-02-MNQ.csv.gz",
+    "sha256": "12535543bf9eddf6183d4566ad0b61c033695af60dd037d35a2c4c73e01dc68a"
+  },
+  {
+    "et_date": "2026-11-03",
+    "market": "MES",
+    "contract": "MESZ26",
+    "file": "2026-11-03-MES.csv.gz",
+    "sha256": "722df99dffeda8a6c36d5db2eec1304cc1f85b35ebba6e1cff54d1ec903b7e57"
+  },
+  {
+    "et_date": "2026-11-03",
+    "market": "MNQ",
+    "contract": "MNQZ26",
+    "file": "2026-11-03-MNQ.csv.gz",
+    "sha256": "504d5b2f74b8809e5d37fcd91d24073bd375fdae3722548d23012231496edcd2"
+  },
+  {
+    "et_date": "2026-11-04",
+    "market": "MES",
+    "contract": "MESZ26",
+    "file": "2026-11-04-MES.csv.gz",
+    "sha256": "27e8cdcc6e774e2993379e419fa0fbdebbc2fc3dba1c4a009ea3f83f8e2577d2"
+  },
+  {
+    "et_date": "2026-11-04",
+    "market": "MNQ",
+    "contract": "MNQZ26",
+    "file": "2026-11-04-MNQ.csv.gz",
+    "sha256": "fa1d0356ac7b38d6d6ff34bd388e88b01e291ebabafa99c2e231d24f44657185"
+  },
+  {
+    "et_date": "2026-11-05",
+    "market": "MES",
+    "contract": "MESZ26",
+    "file": "2026-11-05-MES.csv.gz",
+    "sha256": "1942dc0fe5f6fe247760b3fe145b43e759eafebe6e159413cd3c967de3480d6e"
+  },
+  {
+    "et_date": "2026-11-05",
+    "market": "MNQ",
+    "contract": "MNQZ26",
+    "file": "2026-11-05-MNQ.csv.gz",
+    "sha256": "c6bb0d4789843ab221cb8fcd39062acb06840f1bc17b9a576c7cd26e843bd5b4"
+  },
+  {
+    "et_date": "2026-11-06",
+    "market": "MES",
+    "contract": "MESZ26",
+    "file": "2026-11-06-MES.csv.gz",
+    "sha256": "e0544348c4e1cfd5fd747460c089a73376ba808b92d844700eeb528e1d1a499a"
+  },
+  {
+    "et_date": "2026-11-06",
+    "market": "MNQ",
+    "contract": "MNQZ26",
+    "file": "2026-11-06-MNQ.csv.gz",
+    "sha256": "b40a87c590bc31783b56c70f405084a9856844dcba6d04532bdcccd145ba810d"
+  },
+  {
+    "et_date": "2026-11-09",
+    "market": "MES",
+    "contract": "MESZ26",
+    "file": "2026-11-09-MES.csv.gz",
+    "sha256": "7fe3bcca7502852f7849f636323e800083e75fb5fdff79066a5050ebc87467b3"
+  },
+  {
+    "et_date": "2026-11-09",
+    "market": "MNQ",
+    "contract": "MNQZ26",
+    "file": "2026-11-09-MNQ.csv.gz",
+    "sha256": "571aa1e1fec2d07f49ff9af881d8d0cd4fc4e70cdda44228be4d2eaf06c5216e"
+  },
+  {
+    "et_date": "2026-11-10",
+    "market": "MES",
+    "contract": "MESZ26",
+    "file": "2026-11-10-MES.csv.gz",
+    "sha256": "b770798120c23208885c7eecfa5a81d2479be563b9056057bf0a3ba89b235934"
+  },
+  {
+    "et_date": "2026-11-10",
+    "market": "MNQ",
+    "contract": "MNQZ26",
+    "file": "2026-11-10-MNQ.csv.gz",
+    "sha256": "94ffda175f355beb127d584023448f68495e8558c3ba1f72af23084e12eba642"
+  },
+  {
+    "et_date": "2026-11-11",
+    "market": "MES",
+    "contract": "MESZ26",
+    "file": "2026-11-11-MES.csv.gz",
+    "sha256": "1e1a0125d8b265b2db4b7a1298b2fce1deed4a1e0502616f0c1af42d6e7b4f06"
+  },
+  {
+    "et_date": "2026-11-11",
+    "market": "MNQ",
+    "contract": "MNQZ26",
+    "file": "2026-11-11-MNQ.csv.gz",
+    "sha256": "1973717432cd0f07f450bd2ee97118032b469cafda748e1d41f57dc73d2dc15a"
+  },
+  {
+    "et_date": "2026-11-12",
+    "market": "MES",
+    "contract": "MESZ26",
+    "file": "2026-11-12-MES.csv.gz",
+    "sha256": "013c6997678bfad2a73ed367e78e90d2629fb926b1d3cac70e9dd9aef78d4cb3"
+  },
+  {
+    "et_date": "2026-11-12",
+    "market": "MNQ",
+    "contract": "MNQZ26",
+    "file": "2026-11-12-MNQ.csv.gz",
+    "sha256": "c560394cff3511891dcee56f82c54aac3b682c68e104174844e88858df40f458"
+  },
+  {
+    "et_date": "2026-11-13",
+    "market": "MES",
+    "contract": "MESZ26",
+    "file": "2026-11-13-MES.csv.gz",
+    "sha256": "99bfb3daac2584f95652a491dc3e1207dab9e88e1a54f51bdf8fede1ef94a80e"
+  },
+  {
+    "et_date": "2026-11-13",
+    "market": "MNQ",
+    "contract": "MNQZ26",
+    "file": "2026-11-13-MNQ.csv.gz",
+    "sha256": "a76342412405732bad231d59c19ee40e724f18c3115fd36a295561570b5d2b90"
+  },
+  {
+    "et_date": "2026-11-16",
+    "market": "MES",
+    "contract": "MESZ26",
+    "file": "2026-11-16-MES.csv.gz",
+    "sha256": "610f3a952d3369862fbe94a8391a073d894e1148eb42236c2c24a7fe96c5422d"
+  },
+  {
+    "et_date": "2026-11-16",
+    "market": "MNQ",
+    "contract": "MNQZ26",
+    "file": "2026-11-16-MNQ.csv.gz",
+    "sha256": "334fcfcc604ce095ef7380b1b2c31f9a77ff9d014b3deeb97406d009ba2a939e"
+  },
+  {
+    "et_date": "2026-11-17",
+    "market": "MES",
+    "contract": "MESZ26",
+    "file": "2026-11-17-MES.csv.gz",
+    "sha256": "d5cc9c9ce02e639a18ce6abae223c2cec1706290d9caf03bff676d7d2a461c43"
+  },
+  {
+    "et_date": "2026-11-17",
+    "market": "MNQ",
+    "contract": "MNQZ26",
+    "file": "2026-11-17-MNQ.csv.gz",
+    "sha256": "d306d09e981b9045a3a3f83c341c51cb7d8e251d8e6505780f6f42bfa5e89afa"
+  },
+  {
+    "et_date": "2026-11-18",
+    "market": "MES",
+    "contract": "MESZ26",
+    "file": "2026-11-18-MES.csv.gz",
+    "sha256": "b9545c08275b9acfa2f2f8bd40bb421f66f79d33ca6a6b1d1a62421a623c29b6"
+  },
+  {
+    "et_date": "2026-11-18",
+    "market": "MNQ",
+    "contract": "MNQZ26",
+    "file": "2026-11-18-MNQ.csv.gz",
+    "sha256": "20fae71f405a007701ba4087a504d72c7f985e8a75bc9004e5f5d1c152c28d3d"
+  },
+  {
+    "et_date": "2026-11-19",
+    "market": "MES",
+    "contract": "MESZ26",
+    "file": "2026-11-19-MES.csv.gz",
+    "sha256": "135eec51adba96b96f5e419c032887d27ae2078f9f0ac06b6c05b290070b875d"
+  },
+  {
+    "et_date": "2026-11-19",
+    "market": "MNQ",
+    "contract": "MNQZ26",
+    "file": "2026-11-19-MNQ.csv.gz",
+    "sha256": "40c010abc13022f9c2e3ec24f2375ddbf46d04f78eb2ef7a40349dd3f76379e5"
+  },
+  {
+    "et_date": "2026-11-20",
+    "market": "MES",
+    "contract": "MESZ26",
+    "file": "2026-11-20-MES.csv.gz",
+    "sha256": "9f1547768fc75f2b107f0a53ec29e49738f99850e188b23488938b5726efd9f8"
+  },
+  {
+    "et_date": "2026-11-20",
+    "market": "MNQ",
+    "contract": "MNQZ26",
+    "file": "2026-11-20-MNQ.csv.gz",
+    "sha256": "5ea40e83e0a68cbd57f035947572739c96bf1e4a53915b3408b971525610c5b9"
+  },
+  {
+    "et_date": "2026-11-23",
+    "market": "MES",
+    "contract": "MESZ26",
+    "file": "2026-11-23-MES.csv.gz",
+    "sha256": "ee143accc7a14dc10535eb3286f9814a85bff3e5d674f2f2f7af89601446df47"
+  },
+  {
+    "et_date": "2026-11-23",
+    "market": "MNQ",
+    "contract": "MNQZ26",
+    "file": "2026-11-23-MNQ.csv.gz",
+    "sha256": "074130adebe20a745775111d34a7a354c60029523c011b9f668f0deda4775845"
+  },
+  {
+    "et_date": "2026-11-24",
+    "market": "MES",
+    "contract": "MESZ26",
+    "file": "2026-11-24-MES.csv.gz",
+    "sha256": "0cd7c2dd50318f3bd75b8ab50cffcc24c252316fdead3e4a3bf94224e213f29e"
+  },
+  {
+    "et_date": "2026-11-24",
+    "market": "MNQ",
+    "contract": "MNQZ26",
+    "file": "2026-11-24-MNQ.csv.gz",
+    "sha256": "986f7a8e2b15bafc82576c3780139b8edc0ad44ffc74c28bae8199fd87ae6026"
+  }
+]

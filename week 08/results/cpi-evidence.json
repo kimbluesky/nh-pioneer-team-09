@@ -1,0 +1,672 @@
+{
+  "question": "만약 미국의 근원 소비자물가지수가 시장 예상치보다 0.3%p 높게 발표되고, 연준의 추가 금리 인상 가능성이 커진다면 앞으로 1시간 동안 시장은 어떻게 움직일까? 현재 내 포트폴리오에는 어떤 위험이 발생할까?",
+  "account_type": "가상 계좌 · NH 보관 시세",
+  "cutoff_utc": "2026-11-24T16:01:00Z",
+  "snapshot": {
+    "qty": {
+      "MNQ": 0,
+      "MES": 1
+    },
+    "equity": 25000.0,
+    "marks": {
+      "MNQ": 26084.25,
+      "MES": 7170.25
+    },
+    "currency": "USD"
+  },
+  "loss_limit_usd": 500.0,
+  "horizon_min": 60,
+  "event_interpretation": {
+    "mode_on_offline_replay": "명시 표현 해석",
+    "event": "us_rates",
+    "signal": {
+      "factor": "rates",
+      "impulse": "pressure",
+      "focus": "market",
+      "persistent": false,
+      "mechanism": "금리가 예상보다 높게 유지되면 미래 이익에 적용하는 할인율이 올라 같은 이익에도 주식 가치가 낮아집니다.",
+      "checkpoint": null
+    },
+    "channel": "이익이 먼 미래에 집중된 성장주는 할인율 변화에 민감합니다. 나스닥100과 S&P 500의 실제 반응 차이는 두 선물의 수익률로 추정합니다.",
+    "condition_to_reassess": "미 국채 2년물 금리가 발표 전 수준으로 되돌아가면 할인율을 통한 영향도 약해집니다.",
+    "news_is_quantile_model_feature": false
+  },
+  "initial_15m": {
+    "selected": 21,
+    "available": 40,
+    "range_sample_count": 40,
+    "through": "2026-11-23",
+    "matched_dates": [
+      "2026-10-02",
+      "2026-10-05",
+      "2026-10-08",
+      "2026-10-09",
+      "2026-10-12",
+      "2026-10-14",
+      "2026-10-16",
+      "2026-10-20",
+      "2026-10-22",
+      "2026-10-23",
+      "2026-10-26",
+      "2026-10-30",
+      "2026-11-02",
+      "2026-11-03",
+      "2026-11-06",
+      "2026-11-09",
+      "2026-11-11",
+      "2026-11-13",
+      "2026-11-16",
+      "2026-11-18",
+      "2026-11-23"
+    ],
+    "chart_rv_pct": {
+      "MNQ": {
+        "rv": 0.4672565419114616,
+        "method": "volatility"
+      },
+      "MES": {
+        "rv": 0.341394631197768,
+        "method": "volatility"
+      }
+    }
+  },
+  "continuation": {
+    "selected": 19,
+    "available": 40,
+    "max_clock_shift_minutes": 40,
+    "matched_dates": [
+      "2026-09-30",
+      "2026-10-02",
+      "2026-10-06",
+      "2026-10-12",
+      "2026-10-13",
+      "2026-10-15",
+      "2026-10-19",
+      "2026-10-22",
+      "2026-10-26",
+      "2026-11-03",
+      "2026-11-04",
+      "2026-11-06",
+      "2026-11-10",
+      "2026-11-13",
+      "2026-11-16",
+      "2026-11-17",
+      "2026-11-18",
+      "2026-11-19",
+      "2026-11-20"
+    ]
+  },
+  "sources": [
+    {
+      "context": "NVIDIA 기술기업 실적",
+      "title": "NVIDIA Announces Financial Results for Third Quarter Fiscal 2027",
+      "url": "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027",
+      "published_utc": "2026-11-17T21:20:00+00:00",
+      "collected_utc": "2026-12-08T09:52:48+00:00",
+      "reconstructed": "True",
+      "date": "",
+      "mnq_move_pct": "",
+      "mes_move_pct": "",
+      "hold_pnl_usd": "",
+      "selected_pnl_usd": ""
+    },
+    {
+      "context": "FOMC 의사록 공개",
+      "title": "Minutes of the Federal Open Market Committee, October 27-28, 2026",
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261118a.htm",
+      "published_utc": "2026-11-18T19:00:00+00:00",
+      "collected_utc": "2026-12-08T07:01:56+00:00",
+      "reconstructed": "True",
+      "date": "",
+      "mnq_move_pct": "",
+      "mes_move_pct": "",
+      "hold_pnl_usd": "",
+      "selected_pnl_usd": ""
+    },
+    {
+      "context": "CPI 가정 · 경제 전달경로",
+      "title": "미 연준 통화정책 설명",
+      "url": "https://www.federalreserve.gov/monetarypolicy/monetary-policy-what-are-its-goals-how-does-it-work.htm",
+      "published_utc": "",
+      "collected_utc": "",
+      "reconstructed": "",
+      "date": "",
+      "mnq_move_pct": "",
+      "mes_move_pct": "",
+      "hold_pnl_usd": "",
+      "selected_pnl_usd": ""
+    },
+    {
+      "context": "실제 연준 발표 참고 사례 · 보관 관측",
+      "title": "",
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20260916a.htm",
+      "published_utc": "2026-09-16T18:00:00+00:00",
+      "collected_utc": "",
+      "reconstructed": "",
+      "date": "2026-09-17",
+      "mnq_move_pct": "-0.25657850461000553",
+      "mes_move_pct": "-0.29494700677406005",
+      "hold_pnl_usd": "-105.74",
+      "selected_pnl_usd": "-7.5"
+    },
+    {
+      "context": "실제 연준 발표 참고 사례 · 보관 관측",
+      "title": "",
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261028a.htm",
+      "published_utc": "2026-10-28T18:00:00+00:00",
+      "collected_utc": "",
+      "reconstructed": "",
+      "date": "2026-10-29",
+      "mnq_move_pct": "-0.20853032554369877",
+      "mes_move_pct": "-0.0032268473701191347",
+      "hold_pnl_usd": "-1.16",
+      "selected_pnl_usd": "-7.5"
+    }
+  ],
+  "archived_issue_ranking": [
+    {
+      "rank": "1",
+      "title": "MES 15분 실현변동성 급등",
+      "source": "nh",
+      "kind": "market",
+      "period": "1d",
+      "loss_usd": "1567.23",
+      "asof_utc": "2026-11-24T16:01:00+00:00",
+      "release_window_data": "observation"
+    },
+    {
+      "rank": "2",
+      "title": "NVIDIA 기술기업 실적",
+      "source": "nvidia",
+      "kind": "published",
+      "period": "1d",
+      "loss_usd": "548.42",
+      "asof_utc": "2026-11-24T16:01:00+00:00",
+      "published_utc": "2026-11-17T21:20:00+00:00",
+      "collected_utc": "2026-12-08T09:52:48+00:00",
+      "reconstructed": "True",
+      "release_window_data": "incomplete"
+    },
+    {
+      "rank": "3",
+      "title": "FOMC 의사록 공개",
+      "source": "fed",
+      "kind": "published",
+      "period": "1d",
+      "loss_usd": "494.61",
+      "asof_utc": "2026-11-24T16:01:00+00:00",
+      "published_utc": "2026-11-18T19:00:00+00:00",
+      "collected_utc": "2026-12-08T07:01:56+00:00",
+      "reconstructed": "True",
+      "release_window_data": "incomplete"
+    }
+  ],
+  "quantile_forecast": {
+    "unit": "수익률·변동성·불리 변동은 %, 상관계수 변화는 무단위",
+    "inputs": [
+      {
+        "symbol": "MNQ",
+        "feature": "1분 로그수익률 (%)",
+        "value": "-0.11781779836688916",
+        "known_through": "2026-11-23",
+        "start_utc": "2026-11-24T16:01:00+00:00",
+        "version": "NH15-2b98ae526cbea788",
+        "news_inputs": "False"
+      },
+      {
+        "symbol": "MNQ",
+        "feature": "5분 누적 로그수익률 (%)",
+        "value": "-0.3234266880723343",
+        "known_through": "2026-11-23",
+        "start_utc": "2026-11-24T16:01:00+00:00",
+        "version": "NH15-2b98ae526cbea788",
+        "news_inputs": "False"
+      },
+      {
+        "symbol": "MNQ",
+        "feature": "20분 누적 로그수익률 (%)",
+        "value": "-0.36927239895853703",
+        "known_through": "2026-11-23",
+        "start_utc": "2026-11-24T16:01:00+00:00",
+        "version": "NH15-2b98ae526cbea788",
+        "news_inputs": "False"
+      },
+      {
+        "symbol": "MNQ",
+        "feature": "1분 고저폭 / 종가 (%)",
+        "value": "0.2213979700393916",
+        "known_through": "2026-11-23",
+        "start_utc": "2026-11-24T16:01:00+00:00",
+        "version": "NH15-2b98ae526cbea788",
+        "news_inputs": "False"
+      },
+      {
+        "symbol": "MNQ",
+        "feature": "log(1+거래량)",
+        "value": "9.408207140105599",
+        "known_through": "2026-11-23",
+        "start_utc": "2026-11-24T16:01:00+00:00",
+        "version": "NH15-2b98ae526cbea788",
+        "news_inputs": "False"
+      },
+      {
+        "symbol": "MNQ",
+        "feature": "최근 21봉 평균 대비 거래량 (배)",
+        "value": "1.2658624169040837",
+        "known_through": "2026-11-23",
+        "start_utc": "2026-11-24T16:01:00+00:00",
+        "version": "NH15-2b98ae526cbea788",
+        "news_inputs": "False"
+      },
+      {
+        "symbol": "MNQ",
+        "feature": "15분 실현변동성 (%)",
+        "value": "0.5061414187969573",
+        "known_through": "2026-11-23",
+        "start_utc": "2026-11-24T16:01:00+00:00",
+        "version": "NH15-2b98ae526cbea788",
+        "news_inputs": "False"
+      },
+      {
+        "symbol": "MNQ",
+        "feature": "5분 실현변동성 (%)",
+        "value": "0.275441200754858",
+        "known_through": "2026-11-23",
+        "start_utc": "2026-11-24T16:01:00+00:00",
+        "version": "NH15-2b98ae526cbea788",
+        "news_inputs": "False"
+      },
+      {
+        "symbol": "MNQ",
+        "feature": "뉴욕 자정 이후 분",
+        "value": "660",
+        "known_through": "2026-11-23",
+        "start_utc": "2026-11-24T16:01:00+00:00",
+        "version": "NH15-2b98ae526cbea788",
+        "news_inputs": "False"
+      },
+      {
+        "symbol": "MNQ",
+        "feature": "상대 지수 1분 로그수익률 (%)",
+        "value": "-0.08364409925510197",
+        "known_through": "2026-11-23",
+        "start_utc": "2026-11-24T16:01:00+00:00",
+        "version": "NH15-2b98ae526cbea788",
+        "news_inputs": "False"
+      },
+      {
+        "symbol": "MNQ",
+        "feature": "상대 지수 5분 누적 로그수익률 (%)",
+        "value": "-0.2124585025006176",
+        "known_through": "2026-11-23",
+        "start_utc": "2026-11-24T16:01:00+00:00",
+        "version": "NH15-2b98ae526cbea788",
+        "news_inputs": "False"
+      },
+      {
+        "symbol": "MNQ",
+        "feature": "상대 지수 15분 실현변동성 (%)",
+        "value": "0.35609012596357414",
+        "known_through": "2026-11-23",
+        "start_utc": "2026-11-24T16:01:00+00:00",
+        "version": "NH15-2b98ae526cbea788",
+        "news_inputs": "False"
+      },
+      {
+        "symbol": "MNQ",
+        "feature": "두 지수 20분 상관계수",
+        "value": "0.9862717116348235",
+        "known_through": "2026-11-23",
+        "start_utc": "2026-11-24T16:01:00+00:00",
+        "version": "NH15-2b98ae526cbea788",
+        "news_inputs": "False"
+      },
+      {
+        "symbol": "MES",
+        "feature": "1분 로그수익률 (%)",
+        "value": "-0.08364409925510197",
+        "known_through": "2026-11-23",
+        "start_utc": "2026-11-24T16:01:00+00:00",
+        "version": "NH15-2b98ae526cbea788",
+        "news_inputs": "False"
+      },
+      {
+        "symbol": "MES",
+        "feature": "5분 누적 로그수익률 (%)",
+        "value": "-0.2124585025006176",
+        "known_through": "2026-11-23",
+        "start_utc": "2026-11-24T16:01:00+00:00",
+        "version": "NH15-2b98ae526cbea788",
+        "news_inputs": "False"
+      },
+      {
+        "symbol": "MES",
+        "feature": "20분 누적 로그수익률 (%)",
+        "value": "-0.23681014026858874",
+        "known_through": "2026-11-23",
+        "start_utc": "2026-11-24T16:01:00+00:00",
+        "version": "NH15-2b98ae526cbea788",
+        "news_inputs": "False"
+      },
+      {
+        "symbol": "MES",
+        "feature": "1분 고저폭 / 종가 (%)",
+        "value": "0.1429517799239915",
+        "known_through": "2026-11-23",
+        "start_utc": "2026-11-24T16:01:00+00:00",
+        "version": "NH15-2b98ae526cbea788",
+        "news_inputs": "False"
+      },
+      {
+        "symbol": "MES",
+        "feature": "log(1+거래량)",
+        "value": "8.691314551644853",
+        "known_through": "2026-11-23",
+        "start_utc": "2026-11-24T16:01:00+00:00",
+        "version": "NH15-2b98ae526cbea788",
+        "news_inputs": "False"
+      },
+      {
+        "symbol": "MES",
+        "feature": "최근 21봉 평균 대비 거래량 (배)",
+        "value": "1.19744697978859",
+        "known_through": "2026-11-23",
+        "start_utc": "2026-11-24T16:01:00+00:00",
+        "version": "NH15-2b98ae526cbea788",
+        "news_inputs": "False"
+      },
+      {
+        "symbol": "MES",
+        "feature": "15분 실현변동성 (%)",
+        "value": "0.35609012596357414",
+        "known_through": "2026-11-23",
+        "start_utc": "2026-11-24T16:01:00+00:00",
+        "version": "NH15-2b98ae526cbea788",
+        "news_inputs": "False"
+      },
+      {
+        "symbol": "MES",
+        "feature": "5분 실현변동성 (%)",
+        "value": "0.20252343131836825",
+        "known_through": "2026-11-23",
+        "start_utc": "2026-11-24T16:01:00+00:00",
+        "version": "NH15-2b98ae526cbea788",
+        "news_inputs": "False"
+      },
+      {
+        "symbol": "MES",
+        "feature": "뉴욕 자정 이후 분",
+        "value": "660",
+        "known_through": "2026-11-23",
+        "start_utc": "2026-11-24T16:01:00+00:00",
+        "version": "NH15-2b98ae526cbea788",
+        "news_inputs": "False"
+      },
+      {
+        "symbol": "MES",
+        "feature": "상대 지수 1분 로그수익률 (%)",
+        "value": "-0.11781779836688916",
+        "known_through": "2026-11-23",
+        "start_utc": "2026-11-24T16:01:00+00:00",
+        "version": "NH15-2b98ae526cbea788",
+        "news_inputs": "False"
+      },
+      {
+        "symbol": "MES",
+        "feature": "상대 지수 5분 누적 로그수익률 (%)",
+        "value": "-0.3234266880723343",
+        "known_through": "2026-11-23",
+        "start_utc": "2026-11-24T16:01:00+00:00",
+        "version": "NH15-2b98ae526cbea788",
+        "news_inputs": "False"
+      },
+      {
+        "symbol": "MES",
+        "feature": "상대 지수 15분 실현변동성 (%)",
+        "value": "0.5061414187969573",
+        "known_through": "2026-11-23",
+        "start_utc": "2026-11-24T16:01:00+00:00",
+        "version": "NH15-2b98ae526cbea788",
+        "news_inputs": "False"
+      },
+      {
+        "symbol": "MES",
+        "feature": "두 지수 20분 상관계수",
+        "value": "0.9862717116348235",
+        "known_through": "2026-11-23",
+        "start_utc": "2026-11-24T16:01:00+00:00",
+        "version": "NH15-2b98ae526cbea788",
+        "news_inputs": "False"
+      }
+    ],
+    "availability_and_quantiles": [
+      {
+        "horizon_min": "15",
+        "origin_utc": "2026-11-24T16:01:00+00:00",
+        "status": "배포 모델 출력",
+        "target": "MNQ.rv",
+        "model": "lightgbm",
+        "q10": "0.2091078029089462",
+        "q50": "0.4486150212331146",
+        "q90": "0.5772104051270217",
+        "version": "NH15-2b98ae526cbea788",
+        "train_from": "2026-09-15",
+        "train_to": "2026-11-16",
+        "select_from": "2026-11-17",
+        "select_to": "2026-11-23",
+        "news_inputs": "False"
+      },
+      {
+        "horizon_min": "15",
+        "origin_utc": "2026-11-24T16:01:00+00:00",
+        "status": "배포 모델 출력",
+        "target": "MNQ.adverse_long",
+        "model": "ewma",
+        "q10": "0.06382461888243311",
+        "q50": "0.3361039160313888",
+        "q90": "0.9220386075142679",
+        "version": "NH15-2b98ae526cbea788",
+        "train_from": "2026-09-15",
+        "train_to": "2026-11-16",
+        "select_from": "2026-11-17",
+        "select_to": "2026-11-23",
+        "news_inputs": "False"
+      },
+      {
+        "horizon_min": "15",
+        "origin_utc": "2026-11-24T16:01:00+00:00",
+        "status": "배포 모델 출력",
+        "target": "MNQ.adverse_short",
+        "model": "ewma",
+        "q10": "0.0640025391958397",
+        "q50": "0.33593637931458725",
+        "q90": "0.9029886570417088",
+        "version": "NH15-2b98ae526cbea788",
+        "train_from": "2026-09-15",
+        "train_to": "2026-11-16",
+        "select_from": "2026-11-17",
+        "select_to": "2026-11-23",
+        "news_inputs": "False"
+      },
+      {
+        "horizon_min": "15",
+        "origin_utc": "2026-11-24T16:01:00+00:00",
+        "status": "배포 모델 출력",
+        "target": "MNQ.terminal",
+        "model": "ewma",
+        "q10": "-0.6779556518426855",
+        "q50": "0.014100021386784834",
+        "q90": "0.7102612019258685",
+        "version": "NH15-2b98ae526cbea788",
+        "train_from": "2026-09-15",
+        "train_to": "2026-11-16",
+        "select_from": "2026-11-17",
+        "select_to": "2026-11-23",
+        "news_inputs": "False"
+      },
+      {
+        "horizon_min": "15",
+        "origin_utc": "2026-11-24T16:01:00+00:00",
+        "status": "배포 모델 출력",
+        "target": "MES.rv",
+        "model": "ewma",
+        "q10": "0.23151016912104055",
+        "q50": "0.34632826952467527",
+        "q90": "0.5291008160569428",
+        "version": "NH15-2b98ae526cbea788",
+        "train_from": "2026-09-15",
+        "train_to": "2026-11-16",
+        "select_from": "2026-11-17",
+        "select_to": "2026-11-23",
+        "news_inputs": "False"
+      },
+      {
+        "horizon_min": "15",
+        "origin_utc": "2026-11-24T16:01:00+00:00",
+        "status": "배포 모델 출력",
+        "target": "MES.adverse_long",
+        "model": "ewma",
+        "q10": "0.04461025866031853",
+        "q50": "0.22909273703180263",
+        "q90": "0.6939338703018514",
+        "version": "NH15-2b98ae526cbea788",
+        "train_from": "2026-09-15",
+        "train_to": "2026-11-16",
+        "select_from": "2026-11-17",
+        "select_to": "2026-11-23",
+        "news_inputs": "False"
+      },
+      {
+        "horizon_min": "15",
+        "origin_utc": "2026-11-24T16:01:00+00:00",
+        "status": "배포 모델 출력",
+        "target": "MES.adverse_short",
+        "model": "ewma",
+        "q10": "0.03871664612059704",
+        "q50": "0.23439057830860893",
+        "q90": "0.6409083900912451",
+        "version": "NH15-2b98ae526cbea788",
+        "train_from": "2026-09-15",
+        "train_to": "2026-11-16",
+        "select_from": "2026-11-17",
+        "select_to": "2026-11-23",
+        "news_inputs": "False"
+      },
+      {
+        "horizon_min": "15",
+        "origin_utc": "2026-11-24T16:01:00+00:00",
+        "status": "배포 모델 출력",
+        "target": "MES.terminal",
+        "model": "ewma",
+        "q10": "-0.5254936021264623",
+        "q50": "0.0",
+        "q90": "0.4994127535881408",
+        "version": "NH15-2b98ae526cbea788",
+        "train_from": "2026-09-15",
+        "train_to": "2026-11-16",
+        "select_from": "2026-11-17",
+        "select_to": "2026-11-23",
+        "news_inputs": "False"
+      },
+      {
+        "horizon_min": "15",
+        "origin_utc": "2026-11-24T16:01:00+00:00",
+        "status": "배포 모델 출력",
+        "target": "pair.rho_delta",
+        "model": "lightgbm",
+        "q10": "-0.03947654102169405",
+        "q50": "-0.015486205502058675",
+        "q90": "0.013728288365176478",
+        "version": "NH15-2b98ae526cbea788",
+        "train_from": "2026-09-15",
+        "train_to": "2026-11-16",
+        "select_from": "2026-11-17",
+        "select_to": "2026-11-23",
+        "news_inputs": "False"
+      },
+      {
+        "horizon_min": "30",
+        "origin_utc": "2026-11-24T16:01:00+00:00",
+        "status": "해당 시각 배포 대상 외",
+        "target": "",
+        "model": "",
+        "q10": "",
+        "q50": "",
+        "q90": "",
+        "version": "",
+        "train_from": "",
+        "train_to": "",
+        "select_from": "",
+        "select_to": "",
+        "news_inputs": ""
+      },
+      {
+        "horizon_min": "60",
+        "origin_utc": "2026-11-24T16:01:00+00:00",
+        "status": "해당 시각 배포 대상 외",
+        "target": "",
+        "model": "",
+        "q10": "",
+        "q50": "",
+        "q90": "",
+        "version": "",
+        "train_from": "",
+        "train_to": "",
+        "select_from": "",
+        "select_to": "",
+        "news_inputs": ""
+      }
+    ]
+  },
+  "chart_checkpoints": [
+    {
+      "minute": "5",
+      "mnq_close_pt": "26033.12",
+      "mnq_move_pct": "-0.20",
+      "mes_close_pt": "7161.17",
+      "mes_move_pct": "-0.13",
+      "chart_pnl_usd": "-45.41",
+      "period_engine_pnl_usd": "-45.4"
+    },
+    {
+      "minute": "15",
+      "mnq_close_pt": "25976.58",
+      "mnq_move_pct": "-0.41",
+      "mes_close_pt": "7152.91",
+      "mes_move_pct": "-0.24",
+      "chart_pnl_usd": "-86.71",
+      "period_engine_pnl_usd": "-86.7"
+    },
+    {
+      "minute": "30",
+      "mnq_close_pt": "25978.48",
+      "mnq_move_pct": "-0.41",
+      "mes_close_pt": "7153.14",
+      "mes_move_pct": "-0.24",
+      "chart_pnl_usd": "-85.55",
+      "period_engine_pnl_usd": "-85.55"
+    },
+    {
+      "minute": "60",
+      "mnq_close_pt": "25990.32",
+      "mnq_move_pct": "-0.36",
+      "mes_close_pt": "7158.9",
+      "mes_move_pct": "-0.16",
+      "chart_pnl_usd": "-56.75",
+      "period_engine_pnl_usd": "-56.75"
+    }
+  ],
+  "terminal_price_band_q10_q50_q90": {
+    "MNQ": [
+      25771.8,
+      25990.32,
+      26188.81
+    ],
+    "MES": [
+      7112.78,
+      7158.9,
+      7191.78
+    ]
+  },
+  "price_basis": "NH 관측봉까지는 실측, 기준 시각 이후의 모든 가격은 이 입력의 조건부 시나리오"
+}

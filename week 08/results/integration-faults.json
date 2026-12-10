@@ -1,0 +1,446 @@
+{
+  "source": "local fixtures, real NH historical bars, loopback WebSocket, isolated approval ledger",
+  "official_orders": 0,
+  "utc": "2026-12-08T21:17:15.710330+00:00",
+  "cases": [
+    {
+      "key": "mnq",
+      "name": "MNQ 단독 보유",
+      "passed": true,
+      "evidence": {
+        "held": {
+          "MNQ": 2,
+          "MES": 0
+        },
+        "marks": {
+          "MNQ": 26422.0,
+          "MES": 7226.75
+        },
+        "pnl": -10568.8,
+        "score": 84.1,
+        "account": "synthetic"
+      }
+    },
+    {
+      "key": "mes",
+      "name": "MES 단독 보유",
+      "passed": true,
+      "evidence": {
+        "held": {
+          "MNQ": 0,
+          "MES": 2
+        },
+        "marks": {
+          "MNQ": 26422.0,
+          "MES": 7226.75
+        },
+        "pnl": -5058.73,
+        "score": 71.7,
+        "account": "synthetic"
+      }
+    },
+    {
+      "key": "both",
+      "name": "두 지수 동시 보유",
+      "passed": true,
+      "evidence": {
+        "held": {
+          "MNQ": 2,
+          "MES": 1
+        },
+        "marks": {
+          "MNQ": 26422.0,
+          "MES": 7226.75
+        },
+        "pnl": -13098.16,
+        "score": 86.8,
+        "account": "synthetic"
+      }
+    },
+    {
+      "key": "opposite",
+      "name": "반대 방향 보유",
+      "passed": true,
+      "evidence": {
+        "held": {
+          "MNQ": 2,
+          "MES": -1
+        },
+        "marks": {
+          "MNQ": 26422.0,
+          "MES": 7226.75
+        },
+        "pnl": -8039.44,
+        "score": 80.1,
+        "account": "synthetic"
+      }
+    },
+    {
+      "key": "jump",
+      "name": "가격 급변",
+      "passed": true,
+      "evidence": {
+        "percent": {
+          "MNQ": -10,
+          "MES": -7
+        },
+        "held": {
+          "MNQ": 2,
+          "MES": 1
+        },
+        "margin_factor": 1.5,
+        "stress_pnl": -13098.16,
+        "estimated_margin": 8850.0,
+        "limits": [
+          "손실 한도"
+        ]
+      }
+    },
+    {
+      "key": "capacity",
+      "name": "주문 가능 수량 부족",
+      "passed": true,
+      "evidence": {
+        "requested": 3,
+        "available": 2,
+        "sent": 0,
+        "reason": "MNQ NH 신규 가능량 초과"
+      }
+    },
+    {
+      "key": "pending",
+      "name": "기존 미체결 주문",
+      "passed": true,
+      "evidence": {
+        "pending": 1,
+        "sent": 0,
+        "reason": "미체결 주문 또는 분석 대상 밖의 잔고가 있습니다."
+      }
+    },
+    {
+      "key": "partial",
+      "name": "부분체결",
+      "passed": true,
+      "evidence": {
+        "requested": 3,
+        "filled": 1,
+        "remaining": 2,
+        "next_approved": false,
+        "comparison": {
+          "legs": [
+            {
+              "contract": "MNQZ26",
+              "requested": 3,
+              "filled": 1,
+              "expected_price": 100.5,
+              "actual_average": 101.0,
+              "shortfall_usd": 1.0
+            },
+            {
+              "contract": "MESZ26",
+              "requested": -1,
+              "filled": 0,
+              "expected_price": 99.75,
+              "actual_average": null,
+              "shortfall_usd": null
+            }
+          ],
+          "expected_after_fills": {
+            "MNQ": 1,
+            "MES": 0
+          },
+          "planned_final": {
+            "MNQ": 3,
+            "MES": -1
+          },
+          "observed_qty": {
+            "MNQ": 1,
+            "MES": 0
+          },
+          "checked": 1796764626.3984518,
+          "positions_match": true,
+          "execution_shortfall_usd": 1.0,
+          "stress_pnl": null,
+          "estimated_cost": null,
+          "official_fees": null,
+          "source": "broker REST history and positions",
+          "status": "in_progress"
+        }
+      }
+    },
+    {
+      "key": "delay",
+      "name": "두 번째 주문 지연",
+      "passed": true,
+      "evidence": {
+        "state": "expired",
+        "positions": {
+          "MNQ": 3,
+          "MES": 0
+        },
+        "sent": 1
+      }
+    },
+    {
+      "key": "websocket",
+      "name": "WebSocket 단절·복구",
+      "passed": true,
+      "evidence": {
+        "transport": "loopback WebSocket, NH Connection",
+        "states": [
+          "connecting",
+          "live",
+          "reconnecting",
+          "connecting",
+          "live",
+          "stopped"
+        ],
+        "subscriptions": 2,
+        "rest_filled": 3,
+        "sent": 1
+      }
+    },
+    {
+      "key": "rejected",
+      "name": "NH 주문 거부 응답",
+      "passed": true,
+      "evidence": {
+        "injected": "NH paper adapter PaperRejected",
+        "attempts": 1,
+        "acknowledged": 0,
+        "filled": 0
+      }
+    },
+    {
+      "key": "stale",
+      "name": "시세 데이터 지연",
+      "passed": true,
+      "evidence": {
+        "quote_age_seconds": 20,
+        "max_age": 8,
+        "sent": 0,
+        "reason": "호가나 계좌의 유효 시간이 지났습니다. 현재 시세를 다시 확인하세요."
+      }
+    },
+    {
+      "key": "mismatch",
+      "name": "체결 후 계좌 잔고 불일치",
+      "passed": true,
+      "evidence": {
+        "expected": {
+          "MNQ": 3,
+          "MES": 0
+        },
+        "observed": {
+          "MNQ": 3,
+          "MES": 1
+        },
+        "sent": 1,
+        "restored_next": 1
+      }
+    }
+  ],
+  "workflow": {
+    "environment": "local exchange with replayed NH closes",
+    "signal": {
+      "day": "2026-11-19",
+      "symbol": "MES",
+      "lots": 3,
+      "timestamp": 1795098660,
+      "pine_sha256": "e15abd5b3e417870c56567fb8123413a5fb7c11c6fd278ba0cb543ce83b7e973"
+    },
+    "held": {
+      "MNQ": 2,
+      "MES": -1
+    },
+    "market_model": "NH15-2b98ae526cbea788",
+    "market_interpreter": "Qwen2.5-1.5B-Instruct · Q4_K_M",
+    "market_event": {
+      "title": "대만 반도체 공급 차질",
+      "channel": "TSMC 생산 → NVIDIA 공급 → 나스닥100",
+      "fact": "TSMC는 대만에 생산시설을 두고 NVIDIA는 TSMC에 웨이퍼 생산을 맡깁니다. 나스닥의 2025년 보고서는 NVIDIA를 나스닥100 수익률의 주요 기여 종목으로 꼽습니다.",
+      "hypothesis": "두 지수가 함께 하락하며 나스닥이 S&P 500보다 더 하락하는 상황을 적용합니다.",
+      "rule": "두 지수 동반 하락·나스닥 상대 약세",
+      "sources": [
+        [
+          "TSMC 2024 연차보고서",
+          "https://investor.tsmc.com/static/annualReports/2024/english/index.html"
+        ],
+        [
+          "NVIDIA 2025 회계연도 10-K",
+          "https://www.sec.gov/Archives/edgar/data/1045810/000104581025000023/nvda-20250126.htm"
+        ],
+        [
+          "Nasdaq 2025 지수 구성 보고서",
+          "https://www.nasdaq.com/articles/global-indexes/2025-nasdaq-100-reconstitution-and-performance-highlights"
+        ]
+      ],
+      "code": "nasdaq_specific_shock",
+      "id": "taiwan_fabs",
+      "alternative": "완제품 재고나 대체 생산으로 납품이 유지되면, 공급 차질이 매출 감소로 이어지지 않아 나스닥 상대 약세도 작아질 수 있습니다.",
+      "severity": "severe",
+      "basis": {
+        "kind": "archive",
+        "returns": {
+          "MNQ": -0.00898036233012911,
+          "MES": -0.0054528212422949585
+        },
+        "count": 12,
+        "day": "2026-11-18",
+        "percentile": 90,
+        "ranked_by": "두 지수의 상대 등락 격차"
+      },
+      "sample_size": 40
+    },
+    "case": "forecast_loss90",
+    "score": 6.9,
+    "candidate_count": 58,
+    "pareto_count": 4,
+    "frontier": [
+      {
+        "id": "p2_-1",
+        "changes": {},
+        "qty": {
+          "MNQ": 2,
+          "MES": -1
+        },
+        "stress": 337.92,
+        "worst": 5550.1,
+        "es95": 960.06,
+        "cost": 0.0,
+        "margin": 5900.0
+      },
+      {
+        "id": "p1_-1",
+        "changes": {
+          "MNQ": -1
+        },
+        "qty": {
+          "MNQ": 1,
+          "MES": -1
+        },
+        "stress": 148.4,
+        "worst": 2873.91,
+        "es95": 343.21,
+        "cost": 2.25,
+        "margin": 3700.0
+      },
+      {
+        "id": "p0_0",
+        "changes": {
+          "MNQ": -2,
+          "MES": 1
+        },
+        "qty": {
+          "MNQ": 0,
+          "MES": 0
+        },
+        "stress": 8.25,
+        "worst": 24.0,
+        "es95": 8.25,
+        "cost": 8.25,
+        "margin": 0.0
+      },
+      {
+        "id": "p-1_2",
+        "changes": {
+          "MNQ": -3,
+          "MES": 3
+        },
+        "qty": {
+          "MNQ": -1,
+          "MES": 2
+        },
+        "stress": 0.0,
+        "worst": 4287.51,
+        "es95": 254.69,
+        "cost": 18.0,
+        "margin": 5200.0
+      }
+    ],
+    "chosen": "p0_0",
+    "approvals": 2,
+    "audit": {
+      "legs": [
+        {
+          "contract": "MNQZ26",
+          "requested": -2,
+          "filled": -2,
+          "expected_price": 27750.0,
+          "actual_average": 27749.75,
+          "shortfall_usd": 1.0
+        },
+        {
+          "contract": "MESZ26",
+          "requested": 1,
+          "filled": 1,
+          "expected_price": 7429.5,
+          "actual_average": 7429.75,
+          "shortfall_usd": 1.25
+        }
+      ],
+      "expected_after_fills": {
+        "MNQ": 0,
+        "MES": 0
+      },
+      "planned_final": {
+        "MNQ": 0,
+        "MES": 0
+      },
+      "observed_qty": {
+        "MNQ": 0,
+        "MES": 0
+      },
+      "checked": 1795098721.0,
+      "positions_match": true,
+      "execution_shortfall_usd": 2.25,
+      "stress_pnl": -8.25,
+      "estimated_cost": 8.25,
+      "official_fees": null,
+      "source": "broker REST history and positions",
+      "status": "verified"
+    }
+  },
+  "language_and_automatic_scenario": {
+    "question": "대만의 반도체 공장이 멈추면 현재 계좌에는 어떤 위험이 있어?",
+    "answer": "대만 반도체 공급 차질 가정에서 15분 기준 경로는 MNQ 25,994.51pt (-0.34%), MES 7,158.61pt (-0.16%)입니다. 현재 보유 계좌의 편도 비용 반영 손익은 -417.16 USD입니다. 최소 비용 대안은 기존 보유 유지 (충격 손실 417.16, 편도 비용 0.00 USD) / 충격 손실 최소 대안은 MNQ 매도 3계약 (충격 손실 0.00, 편도 비용 5.25 USD) / 최악 손실 최소·꼬리손실 최소 대안은 MNQ 매도 2계약 · MES 매도 1계약 (충격 손실 6.00, 편도 비용 6.00 USD).",
+    "chat_interpreter": "Qwen2.5-1.5B-Instruct · Q4_K_M",
+    "event_id": "taiwan_fabs",
+    "numerical_source": "archive",
+    "scenario": {
+      "MNQ": -0.0034404390826693327,
+      "MES": -0.0016232690651295512
+    },
+    "scenario_source": "manual question",
+    "auto": {
+      "source_mode": "official source capture, synthetic account",
+      "title": "Consumer Price Index",
+      "links": [
+        {
+          "source": "bls_calendar",
+          "name": "미 노동통계국 일정",
+          "url": "https://www.bls.gov/schedule/2026/12_sched_list.htm",
+          "title": "Consumer Price Index",
+          "published": null,
+          "updated": null,
+          "collected": 1796723568,
+          "precision": null,
+          "reconstructed": false,
+          "archive_title": null,
+          "title_collected": null
+        }
+      ],
+      "branch": "CPI 예상 상회 · 금리 부담",
+      "moves": {
+        "MNQ": -0.010547463586137673,
+        "MES": -0.009825139991068044
+      },
+      "score": {
+        "value": 26.2,
+        "status": "lower_bound",
+        "known": 6,
+        "change": 11.9
+      }
+    }
+  }
+}
