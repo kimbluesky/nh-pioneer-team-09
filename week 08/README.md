@@ -8,7 +8,11 @@ NH선물 REST API Pioneer 1기 최종 프로젝트 · 8주차 최종 보고서
 |---|---|---|
 | BE RICH (Team 09) | 김파란하늘, 정은서 | CME 나스닥100·S&P 500 마이크로 선물 |
 
-[실행 방법](#run) · [위험관리 성과](#backtest) · [프로그램 화면](#screens)
+[예측에 쓴 데이터와 수식](#model-inputs) · [CPI 시나리오 실행 결과](#cpi-case) · [위험관리 성과](#backtest) · [계좌·분석 기록 화면](#screens) · [실행 방법](#run)
+
+[![계좌 현황에서 보유 계약에 대한 위험 순위와 분석 기준을 보여주는 실제 화면](screenshots/01-dashboard.webp)](screenshots/01-dashboard.webp)
+
+계좌 현황에서 보유 포지션과 계좌 위험 상위 세 건을 확인한다. 화면을 누르면 원본 해상도로 볼 수 있다.
 
 ## 1. 주제와 선정 배경
 
@@ -69,6 +73,10 @@ MNQ와 MES는 미국 주식시장이라는 공통 위험요인을 공유하지�
 
 전략 신호 없이 현재 보유만 분석하거나, Pine 주문을 추가해 두 결과를 비교할 수 있다. 5주차 강화학습과 6주차 LightGBM 매매전략은 6.6절에서 위험관리 적용 효과를 측정하는 비교군으로 사용하였다.
 
+| 월물별 보유 포지션 | 손실·증거금 한도 설정 |
+|---|---|
+| [<img src="screenshots/02-positions.webp" width="380" alt="월물별 평균 진입가와 순보유 수량">](screenshots/02-positions.webp) | [<img src="screenshots/31-risk-limits.webp" width="380" alt="계좌별 손실·증거금·보유 한도">](screenshots/31-risk-limits.webp) |
+
 <a id="logic"></a>
 
 ## 3. 주요 매매·처리 로직
@@ -92,6 +100,10 @@ Pine 파일을 불러오거나 전략 코드를 입력하면 지원하는 구문
 
 2026년 11월 19일 MNQZ26 보관 분봉 131개에서 뉴욕시간 09시 32분에 매수 1계약 조건이 생성되었다. 이 신호의 방향과 수량을 기존 보유에 더해 주문 전 위험 분석 화면으로 넘겼다. [Pine 예제](examples/desk/volatility.pine) · [지원 문법과 실행기](pine_engine.py)
 
+| Pine Script 코드 입력 | NH 완료봉에서 생성된 신호 |
+|---|---|
+| [<img src="screenshots/16-pine-editor.webp" width="380" alt="Pine 전략을 붙여 넣고 지원 구문을 검사하는 화면">](screenshots/16-pine-editor.webp) | [<img src="screenshots/17-pine-signals.webp" width="380" alt="NH 완료봉에서 추출한 방향·수량 신호">](screenshots/17-pine-signals.webp) |
+
 ### 3.2 시장 위험 탐지 및 자연어 분석
 
 미국 노동통계국(BLS), 경제분석국(BEA), 연방준비제도, 기업 뉴스룸의 발표·일정을 수집한다. 원문 주소, 공개 시각, 수집 시각을 따로 저장하고 NH 분봉에서 관측한 거래량·변동성 이상도 같은 분석에 반영한다.
@@ -99,6 +111,12 @@ Pine 파일을 불러오거나 전략 코드를 입력하면 지원하는 구문
 자연어 해석에는 로컬 Qwen2.5-1.5B-Instruct(Q4_K_M)와 한국어 규칙을 사용하였다. 발표의 성격과 근거 문장을 찾고 금리, 기업 이익, 공급망 등 두 지수에 영향을 줄 수 있는 경로를 선택한다. 사용자가 금리 인상이나 특정 지수 하락을 명시한 경우에는 해당 조건을 우선하며, 어떤 해석이 적용됐는지 기록한다. 손익과 주문 수량은 금융 계산 모듈에서 산출한다. [원문 수집](twin/intel_sources.py) · [LLM 사건 해석](twin/intel_language.py) · [사용자 질문 해석](twin/assessment.py)
 
 계좌 위험 TOP 3는 현재 보유에 불리한 이슈부터 보여준다. 각 조건에 맞는 과거 가격 경로를 계좌에 적용한 뒤 순손익 하위 10%에 해당하는 대표 경로를 고른다. 예를 들어 40개 경로면 손익이 낮은 순서로 네 번째 경로다. 이슈별로 가장 불리한 조건의 가격 손실이 큰 순서로 정렬한다. 이 순위에는 사건의 발생 확률을 사용하지 않는다. [순위 계산](twin/intelligence.py)
+
+| 변동성 확대를 포착한 시세 근거 | 기업 실적 원문과 공개·수집 시각 |
+|---|---|
+| [<img src="screenshots/04-issue-evidence.webp" width="380" alt="두 지수의 변동성 확대를 포착한 관측값">](screenshots/04-issue-evidence.webp) | [<img src="screenshots/33-company-release-evidence.webp" width="380" alt="NVIDIA 실적의 공개·수집 시각과 가격 근거">](screenshots/33-company-release-evidence.webp) |
+
+<a id="model-inputs"></a>
 
 ### 3.3 자체 학습 AI 위험 예측 모델
 
@@ -132,13 +150,59 @@ LightGBM뿐 아니라 EWMA 및 과거 경험분포를 기준모델로 구성하�
 
 학습과 검증은 시간 순서를 유지하였으며, 최소 25거래일 학습, 다음 5거래일의 모델 선택, 이어지는 최대 5거래일의 표본 외 평가 순서로 구간을 옮겼다. 예측 기간은 15분·30분·60분으로 나누어 각각 학습하고 검증하였다.
 
-크롤링한 자료는 사건 분류와 유사 사례 탐색에 쓰인다. LightGBM이 학습하는 수치 입력은 그 시점까지 완료된 MNQ·MES 분봉에서 계산한다. 6주차의 매매 신호 모델과 여기서 학습한 시장위험 모델은 각각 진입 판단과 미래 위험 범위 추정에 쓴다. [변수 계산](twin/forecast.py) · [예측 대상](twin/risk_forecast.py) · [학습·검증](twin/risk_training.py)
+#### 과거 시세와 뉴스 특성을 함께 쓰는 LightGBM 예측식
+
+뉴스를 모델에 직접 넣으려면 학습할 때와 예측할 때 같은 규칙으로 기사를 숫자로 바꿔야 한다. 아래 식은 이 결합 방식을 나타낸다. 제출본의 성능표를 재현하는 데 쓰이는 입력은 이 절 마지막에 명시했다. 종목 `s`의 예측 시각 `t`에서 `m`은 그때까지 끝난 분봉으로 계산한 수익률·거래량·변동성 벡터이고, `n`은 그때까지 공개되고 수집된 기사에서 추출한 수치 벡터다. 예를 들어 CPI 기사에서 분류한 ‘물가’나 ‘금리’는 뉴스 특성으로 부호화할 수 있다. 아래 식의 φ는 기사 집합을 숫자 열로 바꾸는 변환을 나타낸다.
+
+```math
+\begin{aligned}
+\mathcal{D}_t &= \{d \mid t_d^{\mathrm{pub}}\le t,\;t_d^{\mathrm{ready}}\le t\},\\
+\mathbf{n}_t &= \phi(\mathcal{D}_t),\\
+\mathbf{x}_{s,t} &= [\,\mathbf{m}_{s,t},\,\mathbf{n}_t\,].
+\end{aligned}
+```
+
+`ready`는 기사를 수집하고 사용할 특성을 준비한 시각이다. 과거 학습 행에는 당시 확보한 기사 판본을, 현재 예측 행에는 지금까지 들어온 기사를 넣는다. 뒤늦게 수집한 기사를 과거 행에 넣으면 모델이 당시 알 수 없던 정보를 보게 된다.
+
+향후 `h`분의 종가 수익률을 예로 들면 학습 정답은 `100 × (h분 뒤 종가 / 현재 종가 − 1)`이다. LightGBM은 같은 입력에서 하위 10%, 중앙값, 상위 90%를 각각 학습한다. 아래에서 `F`는 분위수 하나를 추정하는 모델이고, `e`는 실제 수익률에서 예측값을 뺀 오차다.
+
+```math
+\begin{aligned}
+\widehat{q}_{s,t,h,\tau} &= \widehat F_{s,h,\tau}(\mathbf{x}_{s,t}),\qquad \tau\in\{0.1,0.5,0.9\},\\
+e_u &= y_{s,u,h}-F(\mathbf{x}_{s,u}),\\
+\widehat F_{s,h,\tau} &= \underset{F}{\arg\min}\;\frac{1}{N}\sum_{u}\max\{\tau e_u,\,(\tau-1)e_u\}.
+\end{aligned}
+```
+
+학습 시에는 기준일까지 정답을 확인할 수 있는 과거 행에서 위 분위수 손실을 줄이도록 결정트리를 학습한다. 예측 시에는 현재 시세와 현재까지 수집한 기사를 같은 열 순서로 변환해 학습한 모델에 넣는다.
+
+#### 제출본에서 재현할 수 있는 모델
+
+동봉한 15·30·60분 LightGBM의 학습 행렬에는 위 식의 시장 변수 `m` 13개가 들어간다. 예측 기록에도 `news_inputs=False`가 남아 있다. 6.5절의 오차와 구간 적중률은 이 시장 변수 모델의 성적이다. 뉴스 특성을 붙인 학습 행렬·모델 파일·별도 평가표는 제출 자료에서 확인할 수 없다. 제출 프로그램에서 기사는 다음 절과 같이 시장 조건을 해석하고 과거 경로를 고르는 데 쓰인다. [13개 입력 변수](twin/forecast.py) · [학습 행렬과 분위수 손실](twin/risk_training.py) · [예측 시점의 입력 기록](results/cpi-evidence.json)
+
+[![상품·매수·매도 방향별 15분 위험 분위수](screenshots/20-risk-forecast.webp)](screenshots/20-risk-forecast.webp)
+
+15분 위험 예측 화면. 각 지표의 하위·중앙·상위 분위수와 실제로 선택된 모델을 함께 표시한다.
 
 ### 3.4 시장 충격 시나리오 생성
 
 시장에 관한 질문을 경제적 가정으로 바꾼 뒤, 분석 기준 시각 이전에 관측한 반응을 찾는다. 예를 들어 예상 밖의 긴축은 할인율을 높여 성장주의 가치평가에 부담을 줄 수 있다. 발표와 대응하는 시세가 있으면 실제 관측 구간을 제시하고, 자료가 부족하면 비슷한 방향·변동성을 보인 일반 시장 구간을 사용한 사실을 표시한다. [발표·시세 연결](twin/event_evidence.py)
 
 과거 MNQ·MES의 동시 수익률을 한 쌍으로 유지해 시각별 중심 경로와 종가 범위를 계산한다. 단기에는 조건을 충족한 경로의 중앙값을 기준 가격에 적용하고 현재 추정 변동성과 과거 변동성의 비율로 폭을 조절한다. 긴 장중 경로는 충분한 분봉이 있는 유사 구간의 후속 움직임을 이어서 계산한다. 일·주·월 시나리오는 동시 일간수익률을 다시 뽑는 방식으로 다룬다. 차트에는 과거 관측봉, 조건부 시나리오 봉, 종가 10분위와 90분위 사이의 범위를 구분해 그린다. [단기 가격 경로](twin/projection.py) · [장중 후속 구간](twin/market_outlook.py) · [일간 시나리오](twin/term_market.py)
+
+금리 상승처럼 방향을 정한 시나리오에서 첫 15분의 중심 가격은 다음과 같이 재현한다. `J`는 해당 시장 조건에 맞는 과거 거래일 집합, `r`은 각 거래일에서 기준가로부터 `k`분까지의 누적 로그수익률, `a`는 종목별 변동 폭 조정계수다.
+
+```math
+\widehat P_{s,t+k}^{\,\mathrm{scenario}}
+= P_{s,t}\left[1+\operatorname{median}_{j\in J}
+  \left(\exp(a_s r_{s,j,k})-1\right)\right].
+```
+
+6.3절의 CPI 사례에서는 금리 인상 조건에 맞는 21개 구간을 과거 40개 중에서 골라 첫 15분의 경로를 계산했다. 선택된 날짜의 MNQ와 MES 움직임을 한 쌍으로 유지했다. 이 식이 차트의 중심 경로를 만들고, 보유 계약 수와 계약승수를 적용한 결과가 계좌 손익이 된다. [조건별 표본 선택과 중심 가격 계산](twin/conditional_outlook.py) · [CPI 차트의 분별 수치](results/cpi-price-path.csv)
+
+| 한국어 시나리오 입력 | 선택한 시장 조건과 근거 자료 |
+|---|---|
+| [<img src="screenshots/05-cpi-question.webp" width="380" alt="한국어 시나리오 입력과 분석 기준">](screenshots/05-cpi-question.webp) | [<img src="screenshots/08-cpi-market-evidence.webp" width="380" alt="선택한 과거 표본과 금리 충격의 근거">](screenshots/08-cpi-market-evidence.webp) |
 
 ### 3.5 포트폴리오 위험 계산
 
@@ -149,6 +213,10 @@ LightGBM뿐 아니라 EWMA 및 과거 경험분포를 기준모델로 구성하�
 - 계좌 순손익 = 두 상품의 가격 손익 합계 − 수수료 − 예상 슬리피지
 
 증거금과 가용자금은 NH가 마지막으로 보고한 값과 충격 후 자체 추정값을 구분한다. 11월 24일 뉴욕 11시 01분, 직전 20분 수익률의 MNQ·MES 상관계수는 0.9863, MES 대비 MNQ의 베타는 1.4159였다. 두 지수가 함께 하락한 횟수는 20분 중 11회였다. 이 동행 정도와 계좌에 실제로 보유한 계약 수를 함께 봐야 한쪽 상품이 계좌 손실에 얼마나 기여했는지 알 수 있다. [손익 계산](twin/counterfactual.py) · [상관·위험 기여도](twin/dependency.py) · [기여도 검산](results/risk-dependency-validation.json)
+
+[![15분 가격 충격이 두 상품과 계좌 손익으로 이어지는 경로](screenshots/09-cpi-risk-graph.webp)](screenshots/09-cpi-risk-graph.webp)
+
+위험 전파 그래프. 시장 충격이 두 선물 가격에 미치는 영향과 현재 보유 계약의 달러 손익을 읽을 수 있다.
 
 ### 3.6 계좌 취약도 평가
 
@@ -166,6 +234,10 @@ LightGBM뿐 아니라 EWMA 및 과거 경험분포를 기준모델로 구성하�
 
 기준 대비 부담을 `u`라 할 때 각 항목은 `100 × u / (1 + u)`점이다. 기준을 모두 쓴 항목은 50점이 된다. 일곱 항목의 가중치는 모두 1이며 가장 높은 항목을 계좌 점수로 표시한다. 이는 위험요인 간 비교를 위한 운영 지표다. 과거 양방향 호가가 없어 유동성을 확인할 수 없으면 미확인 항목과 함께 잠정 점수를 표시한다. [점수 기준](data/dependency-policy.json) · [계산 코드](twin/dependency.py)
 
+| 계좌 위험 점수와 계산된 항목 | 상품별 가격 손익과 거래비용 기여 |
+|---|---|
+| [<img src="screenshots/10-cpi-risk-score.webp" width="380" alt="계좌 위험 점수에 반영한 항목과 미확인 항목">](screenshots/10-cpi-risk-score.webp) | [<img src="screenshots/11-cpi-position-contribution.webp" width="380" alt="상품별 가격 손익과 체결 비용">](screenshots/11-cpi-position-contribution.webp) |
+
 ### 3.7 헤지 포트폴리오 탐색
 
 현재 보유 유지, 전략 주문 전량 실행, 신규 수량 축소·보류, 기존 포지션 일부·전량 청산, 다른 지수선물을 이용한 헤지와 복수 주문 조합을 탐색한다. 모든 후보에 동일한 계좌·시장 충격·분석 기간을 적용한다.
@@ -173,6 +245,10 @@ LightGBM뿐 아니라 EWMA 및 과거 경험분포를 기준모델로 구성하�
 먼저 선택 충격의 손실, 여러 충격 중 최악 손실, 거래비용, ES 95%(손실이 큰 5% 구간의 평균)로 후보를 비교한다. 다른 후보가 같은 비용 이하에서 모든 손실 지표까지 낮춘다면 해당 후보의 우선순위가 떨어진다. 최종 추천에는 사용자 한도, 반등장에서 포기하는 이익, 잔여 위험도 반영한다. 수치상 이득이 작거나 거래 조건을 확인할 수 없으면 추천 또는 실행을 보류한다.
 
 가격과 손실, 후보 선정은 정해진 계산식으로 처리하고 언어 모델은 추천 이유를 설명한다. 사용자가 선택한 월물·방향·수량을 승인해야 NH 모의계좌에 전송할 수 있다. [후보 생성·비교](twin/hedging.py) · [주문 실행](twin/execution.py)
+
+| 동일한 충격에서 헤지 후보 비교 | 선택한 후보의 수수료·슬리피지·증거금 |
+|---|---|
+| [<img src="screenshots/12-cpi-hedge.webp" width="380" alt="같은 15분 조건에서 헤지 후보 비교">](screenshots/12-cpi-hedge.webp) | [<img src="screenshots/13-hedge-cost-margin.webp" width="380" alt="선택한 후보의 수수료·슬리피지·증거금">](screenshots/13-hedge-cost-margin.webp) |
 
 ## 4. REST API 활용 방식과 프로그램 구성
 
@@ -191,6 +267,10 @@ NH가 제공한 해외선물 모의계좌 클라이언트와 실시간 피드를
 | WebSocket | 주문·체결 통지 | 접수·부분체결·체결을 구분하고 REST 조회로 확인 |
 
 접수번호가 발급된 시점과 실제로 포지션이 바뀐 시점을 분리했다. 여러 주문으로 구성한 헤지는 앞선 주문의 체결과 잔고를 확인한 뒤 다음 주문 단계로 진행한다. [NH REST·WebSocket 어댑터](nh_paper.py) · [승인·체결 대조](twin/execution.py)
+
+| 가상 주문 전후 계좌 | 15분 분석에 따른 주문 검토 |
+|---|---|
+| [<img src="screenshots/15-counterfactual-account.webp" width="380" alt="보유·원안·대안에 시장 충격을 더한 계좌">](screenshots/15-counterfactual-account.webp) | [<img src="screenshots/14-order-review.webp" width="380" alt="15분 분석에서 선택한 주문의 비용과 승인 조건">](screenshots/14-order-review.webp) |
 
 ### 4.2 프로그램 구성
 
@@ -278,6 +358,10 @@ NH 공식 모의계좌를 조회할 때는 본인의 NH 호스트에서 해외 �
 
 6.3절 사례를 재현하려면 계좌 평가액 25,000달러, MES 매수 1계약, 손실 한도 500달러를 설정한 뒤 시장 전망과 헤지 비교 모두 1시간으로 선택한다. Pine 입력은 `http://127.0.0.1:8709/studio`에서 시작할 수 있다.
 
+[![Pine 신호와 기존 보유량을 합친 주문 전 검토](screenshots/17b-pine-pretrade.webp)](screenshots/17b-pine-pretrade.webp)
+
+Pine 전략의 요청 수량을 기존 보유에 더한 주문 전 검토 화면. 전략 입력, 신호 생성, 계좌 합산을 차례로 확인할 수 있다.
+
 ## 6. 실행 환경과 결과(표·캡처)
 
 ### 6.1 실행 환경
@@ -304,7 +388,11 @@ NH 공식 모의계좌를 조회할 때는 본인의 NH 호스트에서 해외 �
 
 1위는 NH 분봉에서 감지한 변동성 확대다. 2·3위 발표는 각각 11월 17일과 18일에 공개되었고, 프로그램이 원문을 수집한 날은 12월 8일이다. 두 항목은 당시 계좌를 나중에 복원한 분석으로 표시한다. 표의 달러 값은 제시한 조건에서의 손실이다. 사건 발생 확률은 산출하지 않았다. [이슈 순위·원문 시각·관측 범위](results/cpi-evidence.json)
 
-![계좌 현황에서 보유 계약에 대한 위험 순위와 분석 기준을 보여주는 실제 화면](screenshots/01-dashboard.webp)
+| 위험 순위에서 선택한 이슈 | 계좌 기준일의 경제 이벤트 일정 |
+|---|---|
+| [<img src="screenshots/03-top-issue.webp" width="380" alt="위험 순위에서 선택한 이슈의 조건과 계좌 손실">](screenshots/03-top-issue.webp) | [<img src="screenshots/23-economic-calendar.webp" width="380" alt="분석 기준일의 발표 일정">](screenshots/23-economic-calendar.webp) |
+
+<a id="cpi-case"></a>
 
 ### 6.3 자연어 시나리오 분석
 
@@ -321,9 +409,13 @@ NH 공식 모의계좌를 조회할 때는 본인의 NH 호스트에서 해외 �
 | MNQ | 26,084.25 | 25,990.32 | −0.36% |
 | MES | 7,170.25 | 7,158.90 | −0.16% |
 
-![MNQ의 관측봉과 물가 충격 이후 한 시간의 조건부 가격 경로](screenshots/06-cpi-mnq-path.webp)
+[![MNQ의 관측봉과 물가 충격 이후 한 시간의 조건부 가격 경로](screenshots/06-cpi-mnq-path.webp)](screenshots/06-cpi-mnq-path.webp)
 
 차트 왼쪽 111개 봉은 NH 관측값이다. 기준선 오른쪽의 60개 봉은 시나리오 결과다. 1시간 말 MNQ의 종가 10분위는 25,771.80, 90분위는 26,188.81포인트였다. [분별 시가·고가·저가·종가와 가격 범위 CSV](results/cpi-price-path.csv)
+
+| 같은 물가 충격의 S&P 500 선물 경로 | 같은 60분 동안의 보유 계좌 손익 |
+|---|---|
+| [<img src="screenshots/07-cpi-mes-path.webp" width="380" alt="같은 CPI 조건에서 S&amp;P 500 선물의 시각별 가격">](screenshots/07-cpi-mes-path.webp) | [<img src="screenshots/26-cpi-60m-account-path.webp" width="380" alt="같은 1시간의 두 선물 가격과 계좌 손익">](screenshots/26-cpi-60m-account-path.webp) |
 
 #### 계좌 손익과 대응 결과
 
@@ -337,7 +429,9 @@ NH 공식 모의계좌를 조회할 때는 본인의 NH 호스트에서 해외 �
 
 MES가 11.35포인트 내려 매수 1계약에서 56.75달러 손실이 발생한다. 청산 비용은 수수료 1.25달러와 슬리피지 2틱(2.50달러)이다. 이 경로에서는 청산으로 종료 손실이 53.00달러(93.39%) 줄었다. 반대로 MES가 10포인트 올랐다면 청산한 계좌는 보유로 얻을 50달러의 가격 이익을 포기한다. [대안별 손익·증거금·가용자금 CSV](results/cpi-60m.csv)
 
-![동일한 60분 조건에서 보유와 청산의 비용·기간 말 손실·도중 최대 손실을 비교한 실제 화면](screenshots/29-cpi-60m-hedge-choices.webp)
+| 60분 보유·청산 손익 비교 | MES 1계약 청산의 최종 주문 검토 |
+|---|---|
+| [<img src="screenshots/29-cpi-60m-hedge-choices.webp" width="380" alt="동일한 60분 조건에서 보유와 청산의 비용·기간 말 손실·도중 최대 손실을 비교한 실제 화면">](screenshots/29-cpi-60m-hedge-choices.webp) | [<img src="screenshots/30-cpi-60m-review.webp" width="380" alt="MES 청산 후보의 1시간 주문 검토">](screenshots/30-cpi-60m-review.webp) |
 
 ### 6.4 실제 경제 이벤트 분석 사례
 
@@ -361,7 +455,7 @@ MES가 11.35포인트 내려 매수 1계약에서 56.75달러 손실이 발생�
 
 ### 6.5 위험 예측 모델 검증
 
-아래 표는 8가지 보유 조합의 손실 분포를 표본 외 구간에서 평가한 결과다. 오차는 총 명목금액 대비 손실(%)의 분위수 오차로 작을수록 좋다. 적중률은 실제 손실이 예측 10분위와 90분위 사이에 들어온 비율이며, 목표는 80%다.
+아래 표는 시장 변수 13개로 학습한 제출 모델을 8가지 보유 조합의 손실 분포에 대해 표본 외에서 평가한 결과다. 오차는 총 명목금액 대비 손실(%)의 분위수 오차로 작을수록 좋다. 적중률은 실제 손실이 예측 10분위와 90분위 사이에 들어온 비율이며, 목표는 80%다.
 
 | 기간 | 평가 시점 | LightGBM 오차 | EWMA 오차 | 선택 모델 오차 | 선택 모델 적중률 | EWMA 적중률 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -372,6 +466,10 @@ MES가 11.35포인트 내려 매수 1계약에서 56.75달러 손실이 발생�
 선택 모델의 오차는 60분에서 EWMA보다 낮았고, 15분과 30분에서는 EWMA가 낮았다. 세 기간 모두 선택 모델의 구간 적중률은 80%를 밑돌았다. 항목별로 보면 두 지수의 상관계수 변화에서는 선택 모델이 가장 우수한 단순 기준모델 대비 15분 오차를 17.76%, 60분 오차를 45.60% 줄였다. 6.3절의 11시 01분은 60분 모델의 적용 시각 밖이어서 유사 경로를 연결해 전망을 구했다. [15분 성적](results/market-risk15.json) · [30분 성적](results/market-risk30.json) · [60분 성적](results/market-risk60.json)
 
 학습 종료 후 별도 15분 전진검증도 실시했다. 동봉한 최초 6거래일은 42시점·336개 계좌 관측으로, 선택 모델과 EWMA의 구간 적중률이 모두 94.05%였다. 이 6일을 포함해 연장한 8거래일은 56시점·448개 계좌 관측에서 두 방법 모두 91.07%였다. 두 표본은 서로 겹친다. 6일 원자료는 압축 해제 후 `results/market-risk15-forward.json`에서 확인할 수 있다. 8일 수치는 별도 발표용 검증 집계다.
+
+| 모델별 표본 외 검증 성적 | 예측 범위와 이후 실제 관측값 |
+|---|---|
+| [<img src="screenshots/21-model-validation.webp" width="380" alt="학습기간과 표본 외 검증 성적">](screenshots/21-model-validation.webp) | [<img src="screenshots/34-forecast-calibration.webp" width="380" alt="예측한 범위와 이후 관측값의 대조">](screenshots/34-forecast-calibration.webp) |
 
 <a id="backtest"></a>
 
@@ -428,6 +526,10 @@ MES가 11.35포인트 내려 매수 1계약에서 56.75달러 손실이 발생�
 
 로컬에서는 보관한 NH 시세와 거래소 응답 대역을 사용해 단독·동시 보유, 부분체결, 주문 지연, 통신 단절, 잔고 불일치 등 13개 상황을 모두 통과하였다. 제출본의 독립 회귀 테스트 180개와 NH 호스트 로컬 연동 테스트 12개의 재실행 명령도 제공한다. [13개 상황별 증거](results/integration-faults.json) · [테스트 코드](tests/) · [재실행 명령](docs/run.md)
 
+| NH 계좌 조회·시세 수신 상태 | NH 모의주문 접수와 실시간 시세 수신 증빙 |
+|---|---|
+| [<img src="screenshots/18-nh-read-status.webp" width="380" alt="NH 조회 자료의 출처와 당시 연결 상태">](screenshots/18-nh-read-status.webp) | [<img src="screenshots/19-nh-order-and-websocket.webp" width="380" alt="기존 모의주문 접수와 WebSocket 시세 수신 증빙">](screenshots/19-nh-order-and-websocket.webp) |
+
 <details>
 <summary>로컬 통합시험 13개 항목과 결과</summary>
 
@@ -453,104 +555,29 @@ MES가 11.35포인트 내려 매수 1계약에서 56.75달러 손실이 발생�
 
 ### 6.8 주요 실행 화면
 
-전체 화면은 보관 시세로 실행한 원본 캡처다. 계좌 현황은 6.2절, 60분 가격 전망과 헤지 비교는 6.3절에서 볼 수 있다. 아래 묶음을 열면 같은 계좌의 원문 자료부터 위험 분석·주문 검토까지 이어서 확인할 수 있다.
+각 기능의 실행 화면은 해당 설명 바로 아래에 배치했다. 아래 화면에서는 위험 변화를 확인하고, 저장한 분석과 과거 시세를 다시 열거나 보고서를 내보낼 수 있다.
 
-<details>
-<summary>계좌와 시장 이슈 · 보유 계약, 순위의 근거, 발표 일정 · 5장</summary>
+| 위험 변화 알림 | 계좌와 시나리오별 분석 기록 |
+|---|---|
+| [<img src="screenshots/32-risk-alerts.webp" width="380" alt="위험 변화 알림과 분석 기준">](screenshots/32-risk-alerts.webp) | [<img src="screenshots/22-analysis-records.webp" width="380" alt="계좌·시나리오·모델별 분석 기록">](screenshots/22-analysis-records.webp) |
 
-![월물별 평균 진입가와 순보유 수량](screenshots/02-positions.webp)
+| 과거 시장 데이터 조회 | 다섯 운용안의 로컬 통합 검증 |
+|---|---|
+| [<img src="screenshots/25-historical-analysis.webp" width="380" alt="과거 기간 조회와 월물 자료">](screenshots/25-historical-analysis.webp) | [<img src="screenshots/24-integrated-validation.webp" width="380" alt="같은 신호를 다섯 가지 주문 정책으로 재생한 로컬 검증">](screenshots/24-integrated-validation.webp) |
 
-![위험 순위에서 선택한 이슈의 조건과 계좌 손실](screenshots/03-top-issue.webp)
+[![분석 기준과 대안별 손익을 담은 보고서](screenshots/35-analysis-report.webp)](screenshots/35-analysis-report.webp)
 
-![두 지수의 변동성 확대를 포착한 관측값](screenshots/04-issue-evidence.webp)
-
-![NVIDIA 실적의 공개·수집 시각과 가격 근거](screenshots/33-company-release-evidence.webp)
-
-![분석 기준일의 발표 일정](screenshots/23-economic-calendar.webp)
-
-</details>
-
-<details>
-<summary>근원 CPI 가정 · 같은 1시간의 가격·계좌·주문 검토 · 7장</summary>
-
-![한국어 시나리오 입력과 분석 기준](screenshots/05-cpi-question.webp)
-
-![같은 CPI 조건에서 S&P 500 선물의 시각별 가격](screenshots/07-cpi-mes-path.webp)
-
-![선택한 과거 표본과 금리 충격의 근거](screenshots/08-cpi-market-evidence.webp)
-
-![같은 1시간의 두 선물 가격과 계좌 손익](screenshots/26-cpi-60m-account-path.webp)
-
-![보유한 MES가 기여한 손실](screenshots/27-cpi-60m-positions.webp)
-
-![가상 주문 전후 순포지션과 가용자금](screenshots/28-cpi-60m-after-order.webp)
-
-![MES 청산 후보의 1시간 주문 검토](screenshots/30-cpi-60m-review.webp)
-
-</details>
-
-<details>
-<summary>15분 위험 · 기여도, 헤지 비용, 예측과 실제 관측 · 11장</summary>
-
-![15분 가격 충격이 두 상품과 계좌 손익으로 이어지는 경로](screenshots/09-cpi-risk-graph.webp)
-
-![계좌 위험 점수에 반영한 항목과 미확인 항목](screenshots/10-cpi-risk-score.webp)
-
-![상품별 가격 손익과 체결 비용](screenshots/11-cpi-position-contribution.webp)
-
-![같은 15분 조건에서 헤지 후보 비교](screenshots/12-cpi-hedge.webp)
-
-![선택한 후보의 수수료·슬리피지·증거금](screenshots/13-hedge-cost-margin.webp)
-
-![15분 분석에서 선택한 주문의 비용과 승인 조건](screenshots/14-order-review.webp)
-
-![보유·원안·대안에 시장 충격을 더한 계좌](screenshots/15-counterfactual-account.webp)
-
-![상품·매수·매도 방향별 15분 위험 분위수](screenshots/20-risk-forecast.webp)
-
-![학습기간과 표본 외 검증 성적](screenshots/21-model-validation.webp)
-
-![예측한 범위와 이후 관측값의 대조](screenshots/34-forecast-calibration.webp)
-
-![과거 기간 조회와 월물 자료](screenshots/25-historical-analysis.webp)
-
-</details>
-
-<details>
-<summary>TradingView와 NH 모의계좌 · Pine 입력부터 접수·체결 대조까지 · 5장</summary>
-
-![Pine 전략을 붙여 넣고 지원 구문을 검사하는 화면](screenshots/16-pine-editor.webp)
-
-![NH 완료봉에서 추출한 방향·수량 신호](screenshots/17-pine-signals.webp)
-
-![Pine 신호와 기존 보유량을 합친 주문 전 검토](screenshots/17b-pine-pretrade.webp)
-
-![NH 조회 자료의 출처와 당시 연결 상태](screenshots/18-nh-read-status.webp)
-
-![기존 모의주문 접수와 WebSocket 시세 수신 증빙](screenshots/19-nh-order-and-websocket.webp)
-
-</details>
-
-<details>
-<summary>운용 기록 · 사용자 한도, 알림, 실행 비교와 보고서 · 5장</summary>
-
-![계좌별 손실·증거금·보유 한도](screenshots/31-risk-limits.webp)
-
-![위험 변화 알림과 분석 기준](screenshots/32-risk-alerts.webp)
-
-![계좌·시나리오·모델별 분석 기록](screenshots/22-analysis-records.webp)
-
-![같은 신호를 다섯 가지 주문 정책으로 재생한 로컬 검증](screenshots/24-integrated-validation.webp)
-
-![분석 기준과 대안별 손익을 담은 보고서](screenshots/35-analysis-report.webp)
-
-</details>
+시장 이슈, 계좌 손익, 대안별 비용을 함께 저장한 분석 보고서.
 
 ## 7. 오류와 개선 과정
 
 ### 7.1 포지션 청산과 신규 주문의 구분
 
 같은 매도 주문도 현재 보유량에 따라 청산·부분 축소·반대 방향 전환이 될 수 있다. 이를 구분하기 위해 주문 전후에 부호가 있는 순계약 수를 계산하고, 주문 가능량도 신규·청산으로 나누어 조회하였다. 6.3절의 MES 매도 1계약은 기존 매수 1계약을 청산하므로 주문 후 수량이 0이다. NH 보관 시세 357개 구간, 가상 계좌 714개에서 독립 계산과 대조한 최대 손익 차이는 0.00달러였다. [독립 손익 검산](results/risk-dependency-validation.json)
+
+| 60분 사례의 보유 상품별 손실 | 가상 주문 적용 후 순수량과 가용자금 |
+|---|---|
+| [<img src="screenshots/27-cpi-60m-positions.webp" width="380" alt="보유한 MES가 기여한 손실">](screenshots/27-cpi-60m-positions.webp) | [<img src="screenshots/28-cpi-60m-after-order.webp" width="380" alt="가상 주문 전후 순포지션과 가용자금">](screenshots/28-cpi-60m-after-order.webp) |
 
 ### 7.2 단일 시장 충격에 유리한 헤지의 한계
 
