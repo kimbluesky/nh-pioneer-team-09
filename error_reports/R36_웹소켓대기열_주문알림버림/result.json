@@ -1,0 +1,67 @@
+{
+  "case": "R36",
+  "title": "NH FUTURES API: 웹소켓 화면 대기열이 가득 차면 주문 알림을 버리고 시세 메시지를 보존합니다",
+  "source_integrity": {
+    "checked": 2,
+    "passed": 2
+  },
+  "checks_passed": 3,
+  "checks_total": 3,
+  "checks": [
+    {
+      "name": "대조군: backlog 200개 알림 모두 보존",
+      "passed": true,
+      "observed": {
+        "queue_len": 200,
+        "orders_retained": 200,
+        "first_order_exists": true,
+        "last_order_exists": true,
+        "quote_exists": false
+      },
+      "expected": null
+    },
+    {
+      "name": "오류군: 새 시세 1건으로 기존 주문 알림 1건 유실",
+      "passed": true,
+      "observed": {
+        "queue_len": 200,
+        "orders_retained": 199,
+        "first_order_exists": false,
+        "last_order_exists": true,
+        "quote_exists": true
+      },
+      "expected": null
+    },
+    {
+      "name": "오류군: 최신 시세는 남고 주문 알림은 지워짐",
+      "passed": true,
+      "observed": {
+        "queue_len": 200,
+        "orders_retained": 199,
+        "first_order_exists": false,
+        "last_order_exists": true,
+        "quote_exists": true
+      },
+      "expected": null
+    }
+  ],
+  "observed": {
+    "capacity": 200,
+    "normal": {
+      "queue_len": 200,
+      "orders_retained": 200,
+      "first_order_exists": true,
+      "last_order_exists": true,
+      "quote_exists": false
+    },
+    "with_new_quote_after_full_queue": {
+      "queue_len": 200,
+      "orders_retained": 199,
+      "first_order_exists": false,
+      "last_order_exists": true,
+      "quote_exists": true
+    }
+  },
+  "bug_reproduced": true,
+  "verification": "offline-original-source-with-synthetic-input-no-NH-network"
+}
